@@ -1,0 +1,24 @@
+@import '../../../styles/base';
+
+.root {
+    padding: toEm(16);
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toEm(4);
+
+        span {
+            @include paragraph-normal-14;
+            color: $grey-700;
+        }
+    }
+
+    p {
+        color: $grey-900;
+        @include paragraph-medium-14;
+    }
+
+    &Unseen {
+        border-left: 4px solid $blue-600;
+    }
+}

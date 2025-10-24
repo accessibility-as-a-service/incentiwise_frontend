@@ -1,0 +1,18 @@
+@import '../../../styles/base';
+
+.header {
+    @include display-flex-space;
+    margin-bottom: toEm(16);
+
+    &Right {
+        @include display-flex-align;
+        gap: toEm(8);
+
+        &Select {
+            > div {
+                min-width: toRem(250);
+                width: auto;
+            }
+        }
+    }
+}

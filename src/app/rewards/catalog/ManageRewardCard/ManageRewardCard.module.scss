@@ -1,0 +1,80 @@
+@import '../../../../styles/base';
+
+.container {
+}
+
+.root {
+    &Header {
+        @include display-flex-align;
+        display: grid;
+        grid-template-columns: toRem(24) toRem(240) 1fr toRem(24);
+        box-shadow: 0px -1px 0px 0px #e7ebee inset;
+        height: toRem(42);
+        margin-bottom: toRem(12);
+
+        &Chev {
+            @include display-flex-center;
+            cursor: pointer;
+            margin-top: toRem(-3);
+            transform: rotate(-90deg);
+            transition: 0.3s;
+
+            &Open {
+                transform: rotate(0);
+                transition: 0.3s;
+            }
+        }
+
+        &Badges {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+
+        h4 {
+            @include paragraph-semibold;
+        }
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: toRem(24) 1fr 1fr 1fr 1fr toRem(24);
+
+        &Item {
+            &Top {
+                @include display-flex-align;
+                gap: toRem(8);
+            }
+
+            p {
+                @include paragraph-normal-14;
+            }
+        }
+
+        &First {
+        }
+
+        &Second {
+        }
+
+        &Third {
+        }
+
+        &Fourth {
+        }
+    }
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: toRem(16);
+    row-gap: toRem(12);
+    //max-height: 0;
+    transition: 0.3s;
+
+    &Open {
+        max-height: toRem(500);
+        margin-top: toRem(16);
+        transition: 0.3s;
+    }
+}

@@ -1,0 +1,23 @@
+@import '../../styles/base';
+
+.root {
+    @include display-flex-align;
+
+    &Red {
+        svg {
+            transform: rotate(180deg);
+            margin-bottom: toRem(-6);
+        }
+    }
+
+    &Text {
+        @include caption-medium;
+        color: $green-500 !important;
+        letter-spacing: 1.6px;
+        margin-bottom: toRem(-4);
+
+        &Red {
+            color: $red-500 !important;
+        }
+    }
+}

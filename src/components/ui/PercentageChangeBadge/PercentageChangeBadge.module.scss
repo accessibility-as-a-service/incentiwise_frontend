@@ -1,0 +1,9 @@
+@import '../../../styles/base';
+
+.root {
+    span {
+        @include caption-bold;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+    }
+}

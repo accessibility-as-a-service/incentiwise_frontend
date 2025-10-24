@@ -1,0 +1,35 @@
+@import '../../../../styles/base';
+
+.root {
+    select:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    select {
+    }
+
+    &First {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: toRem(12);
+    }
+
+    &Second {
+        margin-top: toRem(12);
+
+        &Button {
+            text-align: right;
+        }
+
+        &Editor {
+            &Nodata {
+                height: toRem(500);
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+    }
+}

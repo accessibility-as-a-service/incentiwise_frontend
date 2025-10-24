@@ -1,0 +1,22 @@
+@import '../../styles/base';
+
+.root {
+    cursor: pointer;
+
+    img {
+        object-fit: cover;
+    }
+}
+
+.modal {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.image {
+    height: toRem(500);
+    width: toRem(500);
+    object-fit: cover;
+    border-radius: toRem(12);
+}

@@ -1,0 +1,6 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(12);
+}

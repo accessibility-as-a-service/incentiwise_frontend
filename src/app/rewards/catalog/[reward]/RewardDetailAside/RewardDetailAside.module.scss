@@ -1,0 +1,56 @@
+@import '../../../../../styles/base';
+
+.root {
+    padding: toRem(12);
+    position: relative;
+
+    &Square {
+        width: 100%;
+        height: toRem(156);
+        border-radius: toRem(8);
+        background: $blue-200;
+    }
+
+    &Name {
+        @include display-flex-space;
+        margin: toRem(8) 0;
+
+        &Left {
+            @include display-flex-align;
+            gap: toRem(4);
+
+            & > span {
+                @include paragraph-semibold;
+            }
+        }
+
+        &Right {
+            @include display-flex-center;
+            gap: toRem(4);
+            min-width: toRem(93);
+            background: $grey-100;
+            border-radius: 4px;
+            padding: toRem(4) toRem(8);
+
+            svg {
+                width: toRem(16);
+                height: toRem(16);
+                margin-top: toRem(-2);
+            }
+
+            & > span {
+                @include paragraph-semibold;
+            }
+        }
+    }
+
+    &Description {
+        @include paragraph-semibold;
+        margin-bottom: toRem(4);
+    }
+
+    &Description2 {
+        @include paragraph-normal-14;
+        margin-bottom: toRem(12);
+    }
+}

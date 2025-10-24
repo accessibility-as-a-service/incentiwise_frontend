@@ -1,0 +1,47 @@
+@import '../../styles/base';
+
+.root {
+    padding-left: toRem(12);
+    //margin-top: toRem(80);
+
+    &Acc {
+        border: none !important;
+
+        button {
+            @include paragraph-medium-14;
+            font-size: toRem(15);
+        }
+
+        > li {
+            border: none !important;
+        }
+
+        &Items {
+            @include paragraph-normal-14;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(8);
+
+            > div {
+                cursor: pointer;
+                padding: toRem(4);
+                border-radius: toRem(10);
+                padding-left: toRem(12);
+
+                > a {
+                    @include display-flex-align;
+                    gap: toRem(8);
+                }
+
+                &:hover {
+                    background-color: $blue-100;
+                }
+            }
+
+            svg {
+                height: toRem(12);
+                width: toRem(12);
+            }
+        }
+    }
+}

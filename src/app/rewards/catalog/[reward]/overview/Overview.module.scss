@@ -1,0 +1,17 @@
+@import '../../../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(12);
+
+    &Top {
+        display: grid;
+        grid-template-columns: 1.75fr 1fr;
+        gap: toRem(12);
+    }
+
+    &Item {
+        @include display-flex-column;
+        gap: toRem(12);
+    }
+}

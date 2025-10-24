@@ -1,0 +1,41 @@
+@import '../../../../styles/base';
+
+.root {
+    header {
+        @include section-heading-semibold;
+        letter-spacing: 1.6px;
+    }
+
+    &Body {
+        padding: toRem(8) toRem(8) 0 toRem(8);
+
+        &Item {
+            @include display-flex-align;
+            @include caption-normal;
+
+            &Left {
+                padding-bottom: toRem(8);
+                width: toRem(140);
+                @include display-flex-align;
+                gap: toRem(6);
+            }
+
+            &Right {
+                width: calc(100% - toRem(140));
+                padding-bottom: toRem(8);
+                @include display-flex-align;
+                gap: toRem(8);
+
+                div {
+                    border-radius: 0 toRem(33) toRem(33) 0;
+                    background: $blue-500;
+                    height: toRem(8);
+                }
+
+                span {
+                    @include paragraph-medium-14;
+                }
+            }
+        }
+    }
+}

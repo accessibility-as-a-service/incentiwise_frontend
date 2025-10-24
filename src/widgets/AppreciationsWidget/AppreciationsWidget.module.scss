@@ -1,0 +1,21 @@
+@import '../../styles/base';
+
+.root {
+    height: calc(100dvh - 152px);
+
+    &Header {
+        @include display-flex-space;
+        padding-bottom: toEm(12);
+
+        &h3 {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+    }
+
+    &Body {
+        padding: 0 !important;
+        overflow: auto;
+        height: calc(100% - 50px);
+    }
+}

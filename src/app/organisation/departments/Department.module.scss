@@ -1,0 +1,151 @@
+@import '../../../styles/base';
+
+.container {
+    padding: 0;
+
+    &Header {
+        display: grid;
+        grid-template-columns: 2fr 2fr 2fr 1fr 40px;
+        background: $grey-100;
+        padding: toEm(12) toRem(12) toEm(12) toRem(52);
+        border-bottom: 1px solid $grey-300;
+        height: toRem(48);
+    }
+}
+
+.root {
+    padding-right: toRem(8) !important;
+    margin-right: toRem(-8) !important;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+
+    &:first-child {
+        border: none !important;
+    }
+
+    div[class='css-1kmbcan'] {
+        padding: 0;
+        border-radius: 0;
+    }
+
+    &ItemHeading {
+        border-radius: toRem(12);
+        overflow: hidden;
+        border: none !important;
+
+        button {
+            border: 1px solid $grey-300 !important;
+            overflow: hidden;
+            flex-direction: row;
+            padding: toEm(15);
+            gap: toEm(12);
+            align-items: flex-start;
+            justify-content: normal;
+            border-radius: toRem(12);
+
+            svg {
+                margin-top: toRem(4);
+            }
+        }
+
+        &Right {
+            width: 100%;
+
+            &Top {
+                display: grid;
+                grid-template-columns: 2fr 2fr 2fr 1fr 40px;
+                align-items: center;
+                width: 100%;
+                border-bottom: 1px solid $grey-300;
+                padding-bottom: toRem(9);
+            }
+
+            span {
+                @include paragraph-normal-14;
+
+                &:first-child {
+                    @include paragraph-semibold;
+                }
+
+                &:nth-child(3) {
+                    display: flex;
+                    align-items: center;
+                    gap: toRem(8);
+                }
+
+                &:nth-child(4) {
+                    @include display-flex-align;
+                    gap: toEm(6);
+                }
+
+                &:nth-child(5) {
+                    @include display-flex-center;
+                }
+            }
+        }
+    }
+
+    &ItemBody {
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid $grey-300 !important;
+        border-radius: toRem(12);
+        margin-top: toRem(8);
+
+        span {
+            @include paragraph-normal-14;
+        }
+
+        &Items {
+            overflow-y: auto;
+            height: calc(100% - toRem(48));
+        }
+
+        &Item {
+            height: toRem(64);
+            align-items: center;
+            display: grid;
+            grid-template-columns: 2fr 2fr 2fr 1fr 40px;
+            padding: toEm(12) toRem(12) toEm(12) toRem(52);
+            border-bottom: 1px solid $grey-300;
+            //padding: toRem(16) toRem(38);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &Element {
+                span {
+                    @include paragraph-medium-14;
+                    color: $grey-900;
+                }
+
+                &:nth-child(1) {
+                    @include display-flex-align;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                &:nth-child(3) {
+                    @include display-flex-align;
+                    gap: toEm(6);
+                }
+
+                &:nth-child(4) {
+                    @include display-flex-align;
+                    gap: toEm(6);
+
+                    svg {
+                        width: toRem(24);
+                        height: toRem(24);
+                    }
+                }
+            }
+        }
+    }
+
+    &Loading {
+        @include loading;
+    }
+}

@@ -1,0 +1,50 @@
+@import '../../styles/base';
+
+.root {
+    @include container-padding;
+
+    height: 100%;
+    overflow: auto;
+
+    &Header {
+        padding: 0 toRem(12);
+        height: toRem(56);
+        border: 1px solid $grey-300;
+        border-radius: toRem(12);
+        position: sticky;
+        top: toRem(-1);
+        background: $grey-100;
+        z-index: 2;
+
+        & > div {
+            height: toRem(56);
+
+            & > div {
+                &:last-child {
+                    border-right: 1px solid $grey-300;
+                }
+            }
+        }
+    }
+
+    &Body {
+        padding: toEm(16) 0;
+        background: $grey-100;
+        //height: calc(100% - 57px - 80px);
+        //overflow: hidden;
+
+        &Large {
+            height: calc(100%);
+            padding: 0;
+        }
+    }
+
+    &Card {
+        height: 100%;
+
+        div[class='css-1qx7edh'] {
+            height: calc(100% - 54px);
+            //overflow: auto;
+        }
+    }
+}

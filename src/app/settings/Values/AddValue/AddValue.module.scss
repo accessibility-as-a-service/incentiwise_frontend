@@ -1,0 +1,34 @@
+@import '../../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(10);
+
+    &Preview {
+        width: 100%;
+        @include display-flex-center;
+    }
+
+    &Clrs {
+        @include display-flex-align;
+        gap: toRem(6);
+    }
+
+    &Clr {
+        @include display-flex-center;
+        width: toRem(28);
+        height: toRem(28);
+        border: 2px solid transparent;
+    }
+
+    &Colors {
+        width: toRem(24);
+        height: toRem(24);
+        border-radius: toRem(33);
+
+        &Selected {
+            outline: 2px solid $blue-300;
+            outline-offset: 2px;
+        }
+    }
+}

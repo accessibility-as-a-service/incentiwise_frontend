@@ -1,0 +1,145 @@
+@import '../../styles/base';
+
+.root {
+    // @include display-flex-space;
+    background-color: white;
+    padding: toRem(12);
+    //box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    // box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: toRem(24);
+    // border: 1px solid red;
+    // height: toRem(70);
+
+    &Logo {
+        @include display-flex-align;
+        cursor: pointer;
+    }
+
+    &Search {
+        width: 40%;
+        position: relative;
+
+        input {
+            border-radius: toRem(12);
+        }
+
+        &Data {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
+            background-color: white;
+            width: 100%;
+            top: toRem(45);
+            border-radius: toRem(10);
+            padding: toRem(8);
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+
+            > span {
+                padding: toRem(12) toRem(20);
+                cursor: pointer;
+
+                &:hover {
+                    background: #f6f7f9;
+                }
+            }
+        }
+    }
+
+    &Svg {
+        background: $grey-200;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50px;
+
+        svg {
+            height: toRem(20);
+            width: toRem(20);
+        }
+    }
+
+    &Notification {
+        background-color: red;
+        position: absolute;
+        top: toRem(-10);
+        padding: toRem(2) toRem(4);
+        border-radius: toRem(10);
+        font-size: small;
+        color: white;
+        right: toRem(-15);
+        min-width: toRem(21);
+        text-align: center;
+    }
+
+    &Right {
+        gap: toRem(24);
+        @include display-flex-align;
+        justify-content: end;
+
+        &Icon {
+            transition: 0.2s;
+            // transform: rotate(90deg);
+            margin-top: toRem(6);
+
+            &Open {
+                margin-top: toRem(0);
+                transform: rotate(180deg);
+            }
+        }
+
+        &Aside {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            width: toRem(500);
+            background: white;
+            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                transform 0.2s ease,
+                opacity 0.3s ease;
+            z-index: 9999;
+            overflow-y: auto;
+
+            &Open {
+                transform: translateX(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+
+        > button {
+            @include display-flex-align;
+            position: relative;
+            gap: toRem(4);
+        }
+
+        img {
+            cursor: pointer;
+        }
+
+        &Points {
+            @include font-settings(16, 600);
+            @include display-flex-align;
+            background-color: $yellow-100;
+            border: 1px solid $yellow-500;
+            border-radius: toRem(8);
+            padding: toRem(4) toRem(8);
+            gap: toRem(4);
+            color: $yellow-800;
+
+            //background-color: $blue-600;
+            svg {
+                width: toRem(18);
+                height: toRem(18);
+            }
+        }
+    }
+}

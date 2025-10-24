@@ -1,0 +1,18 @@
+@import '../../styles/base';
+
+.root {
+    width: toRem(540);
+    height: toRem(593);
+    padding: toRem(12);
+    display: grid;
+    grid-template-rows: toRem(40) 1fr;
+    gap: toRem(12);
+
+    &Header {
+        @include display-flex-space;
+
+        span {
+            @include header-text;
+        }
+    }
+}

@@ -1,0 +1,76 @@
+@import '../../styles/base';
+
+.root {
+    @include container-padding;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: calc(100vh - 78px);
+    overflow: auto;
+
+    &Header {
+        display: grid;
+        grid-template-columns: toRem(280) 1fr;
+        gap: toRem(16);
+
+        &Left {
+            display: flex;
+            align-items: flex-end;
+
+            &BackButton {
+                display: inline-flex;
+                align-items: center;
+                gap: toRem(4);
+                cursor: pointer;
+                background: none;
+                border: none;
+                padding: toRem(4) toRem(8);
+                color: $grey-700;
+                font: inherit;
+            }
+        }
+
+        &Title {
+            height: 100%;
+            padding-top: toRem(5);
+            margin-bottom: 0 !important;
+        }
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: toRem(280) 1fr;
+        gap: toRem(16);
+        padding-top: toRem(16);
+
+        &Left {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+
+            &Image {
+                height: 100%;
+                padding-top: toRem(32);
+            }
+        }
+
+        &Right {
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            gap: toRem(16);
+
+            &ParentCard {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(16);
+            }
+        }
+    }
+
+    &Section {
+        display: grid;
+        grid-template-columns: 0.7fr 1fr;
+        gap: toRem(16);
+        align-items: stretch;
+    }
+}

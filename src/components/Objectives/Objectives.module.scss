@@ -1,0 +1,67 @@
+@import '../../styles/base';
+
+.root {
+    height: 100%;
+
+    &Header {
+        &Top {
+            @include display-flex-space;
+
+            &Right {
+                @include display-flex-align;
+                gap: toEm(16);
+            }
+        }
+
+        &Select {
+            width: toRem(250) !important;
+        }
+
+        &Search {
+            width: toRem(350);
+        }
+
+        &Bottom {
+            @include display-flex-align;
+            gap: toEm(8);
+        }
+    }
+
+    &Body {
+        padding: toEm(16);
+        height: calc(100% - 60px);
+        overflow: auto;
+
+        &Quarter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: toEm(8);
+            margin-bottom: toEm(16);
+        }
+
+        &Che {
+            @include display-flex-center;
+            transition: 0.3s;
+        }
+
+        &Cheveron {
+            transition: 0.3s;
+            transform: rotate(90deg);
+        }
+
+        &Divider {
+            display: grid;
+            grid-template-columns: toRem(16) auto 1fr;
+            align-items: center;
+            width: 100%;
+            gap: toRem(4);
+            margin-bottom: toEm(16);
+
+            &HorizontalLine {
+                width: 100%;
+                height: 1px;
+                background: $grey-300;
+            }
+        }
+    }
+}

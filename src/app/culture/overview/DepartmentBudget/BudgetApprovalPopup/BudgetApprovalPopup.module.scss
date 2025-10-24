@@ -1,0 +1,249 @@
+@import '../../../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(8);
+    color: $grey-900;
+    height: calc(100dvh - 0px);
+
+    &Text20600 {
+        @include paragraph-demibold-20;
+    }
+
+    &Text16600 {
+        @include paragraph-semibold;
+    }
+
+    &Text14400 {
+        @include paragraph-normal-14;
+    }
+
+    &Text14600 {
+        @include paragraph-demibold-14;
+    }
+
+    &Text14400grey600 {
+        @include paragraph-normal-14;
+        color: $grey-600;
+    }
+
+    &Text12600uppercase {
+        @include caption-bold;
+        text-transform: uppercase;
+        letter-spacing: 1.6px;
+        color: $black;
+    }
+
+    &Align {
+        @include display-flex-align;
+        gap: toRem(8);
+    }
+
+    &Header {
+        display: grid;
+        grid-template-columns: toRem(48) 1fr auto;
+        align-items: center;
+        gap: toRem(12);
+        margin-bottom: toRem(8);
+
+        &Icon {
+            @include display-flex-center;
+            width: toRem(48);
+            height: toRem(48);
+            border-radius: toRem(33);
+
+            svg {
+                width: toRem(32);
+                height: toRem(32);
+            }
+
+            &Approved {
+                background: $green-100;
+
+                svg {
+                    path {
+                        fill: $green-500;
+                    }
+                }
+            }
+
+            &Pending {
+                background: $yellow-100;
+
+                svg {
+                    path {
+                        fill: $yellow-500;
+                    }
+                }
+            }
+
+            &Rejected {
+                background: $red-100;
+
+                svg {
+                    path {
+                        fill: $red-500;
+                    }
+                }
+            }
+
+            &Awaiting {
+                background: $blue-100;
+
+                svg {
+                    path {
+                        fill: $blue-500;
+                    }
+                }
+            }
+
+            &Overdue {
+                background: $red-100;
+
+                svg {
+                    path {
+                        fill: $red-500;
+                    }
+                }
+            }
+        }
+
+        &Left {
+            @include display-flex-column;
+            gap: toRem(4);
+        }
+    }
+
+    &Teams {
+        > li {
+            padding-bottom: toRem(10);
+
+            > h2 {
+                border: 1px solid $grey-300;
+                border-radius: 10px;
+            }
+
+            > div {
+                > div {
+                    padding: 0;
+                }
+            }
+        }
+
+        &Heading {
+            border: none !important;
+
+            button[class='css-kev5tp'] {
+                flex-direction: revert;
+                display: grid;
+                grid-template-columns: toRem(24) 1fr;
+                gap: toRem(16);
+                border: 1px solid $grey-300;
+                border-radius: toRem(8) !important;
+
+                svg {
+                    margin-left: toRem(5);
+                }
+            }
+
+            &Items {
+                display: grid;
+                grid-template-columns: 1fr 0.5fr 1.5fr toRem(100) 1fr toRem(150);
+                align-items: center;
+                gap: toRem(10);
+
+                &Difference {
+                    margin-left: toRem(24);
+                }
+
+                &PlusMinus {
+                    padding: 0;
+                    display: grid;
+                    grid-template-columns: toRem(40) toRem(116) toRem(40);
+
+                    button {
+                        @include display-flex-center;
+                        width: 100%;
+                        height: 100%;
+                        border: 1px solid $grey-300;
+                        border-radius: toRem(8) 0 0 toRem(8);
+                        font-size: toRem(24);
+
+                        &:first-child {
+                            border-right: none;
+                        }
+
+                        &:last-child {
+                            border-radius: 0 toRem(8) toRem(8) 0;
+                            border-left: none;
+                        }
+                    }
+
+                    &Input {
+                        border-radius: 0 !important;
+                        padding: toRem(10) toRem(8) toRem(10) toRem(34) !important;
+                    }
+                }
+            }
+        }
+
+        &Body {
+            margin-top: toRem(8);
+            padding: toRem(24) toRem(80);
+
+            &Item {
+                &:nth-child(1) {
+                    background: $grey-100;
+                }
+
+                header {
+                    @include display-flex-align;
+                    gap: toRem(8);
+
+                    p {
+                        color: $black;
+                    }
+                }
+
+                &:nth-child(2) {
+                    @include display-flex-column;
+                    margin-top: toRem(10);
+                }
+
+                &:nth-child(3) {
+                    margin-top: toRem(12);
+                }
+
+                &:nth-child(4) {
+                    margin-top: toRem(12);
+
+                    ul {
+                        list-style-type: decimal;
+                        margin-left: toRem(14);
+
+                        li {
+                            ul {
+                                margin-left: toRem(14);
+
+                                list-style-type: disc;
+                            }
+                        }
+                    }
+                }
+
+                &:nth-child(5) {
+                    margin-top: toRem(12);
+
+                    ul {
+                        list-style-type: disc;
+                        margin-left: toRem(20);
+                    }
+                }
+
+                &:nth-child(6) {
+                    margin-top: toRem(12);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+@import '../../styles/base';
+
+.card {
+    border: 1px solid $grey-300;
+    border-radius: toEm(8);
+    padding: toEm(16);
+    background: $white;
+    overflow: hidden;
+}

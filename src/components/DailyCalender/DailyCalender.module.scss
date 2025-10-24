@@ -1,0 +1,316 @@
+@import '../../styles/base';
+
+.root {
+    background: white;
+    border-radius: toRem(20);
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &Header {
+        margin: 0;
+        padding: toRem(16) toRem(20);
+        border-bottom: 1px solid #e2e8f0;
+
+        &Content {
+            @include display-flex-space;
+            align-items: center;
+
+            &TitleSection {
+                display: flex;
+                align-items: center;
+                gap: toRem(12);
+
+                &Icon {
+                    @include display-flex-center;
+                    width: toRem(32);
+                    height: toRem(32);
+                    border-radius: toRem(8);
+
+                    svg {
+                        color: #3b82f6;
+                        width: toRem(18);
+                        height: toRem(18);
+                    }
+                }
+
+                &Title {
+                    @include header-text;
+                    color: #1e293b;
+                    font-weight: 700;
+                    font-size: toRem(16);
+                }
+            }
+        }
+    }
+
+    &Body {
+        padding: toRem(16) toRem(20);
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
+
+        &Event {
+            @include display-flex-space;
+            align-items: center;
+            padding: toRem(16);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: toRem(12);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+
+            &:hover {
+                background: #f1f5f9;
+                border-color: #cbd5e1;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+
+            &Content {
+                display: flex;
+                align-items: center;
+                gap: toRem(16);
+                flex: 1;
+            }
+
+            &Icon {
+                @include display-flex-center;
+                width: toRem(48);
+                height: toRem(48);
+                background: white;
+                border-radius: toRem(12);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+                svg {
+                    width: toRem(24);
+                    height: toRem(24);
+                }
+            }
+
+            &Details {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(4);
+            }
+
+            &Count {
+                @include font-settings(24, 700);
+                color: #1e293b;
+                line-height: 1;
+            }
+
+            &Text {
+                @include paragraph-medium-14;
+                color: #64748b;
+                font-size: toRem(13);
+                line-height: 1.4;
+            }
+
+            &Arrow {
+                @include display-flex-center;
+                width: toRem(32);
+                height: toRem(32);
+                background: white;
+                border-radius: toRem(8);
+                color: #64748b;
+                transition: all 0.2s ease;
+
+                svg {
+                    width: toRem(16);
+                    height: toRem(16);
+                }
+            }
+
+            &:hover &Arrow {
+                background: #3b82f6;
+                color: white;
+                transform: translateX(2px);
+            }
+        }
+    }
+
+    &Modal {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        min-width: toRem(500);
+        margin: toRem(8) 0;
+
+        &Upcoming {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: toRem(16);
+        }
+    }
+
+    &ModalContainer {
+        height: 100%;
+        overflow: auto;
+    }
+
+    &Popup {
+        @include display-flex-space;
+        gap: toRem(16);
+        padding: toRem(20);
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: toRem(12);
+        transition: all 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        &Today {
+            background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+            border: 1px solid #fca5a5;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.1);
+        }
+
+        &Desc {
+            @include display-flex-align;
+            gap: toRem(16);
+            flex: 1;
+        }
+
+        &Left {
+            img {
+                border-radius: 50%;
+                object-fit: cover;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            div {
+                width: toRem(50);
+                height: toRem(50);
+            }
+        }
+
+        &Right {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
+            flex: 1;
+
+            &Name {
+                @include font-settings(16, 600);
+                color: #1e293b;
+                line-height: 1.3;
+            }
+
+            &Job {
+                @include paragraph-normal-14;
+                color: #64748b;
+                font-size: toRem(13);
+            }
+
+            &Date {
+                @include display-flex-align;
+                gap: toRem(8);
+                margin-top: toRem(4);
+
+                svg {
+                    width: toRem(14);
+                    height: toRem(14);
+                    color: #64748b;
+                }
+
+                span {
+                    @include paragraph-normal-14;
+                    color: #64748b;
+                    font-size: toRem(13);
+                }
+
+                &Svg {
+                    svg {
+                        width: toRem(20);
+                        height: toRem(20);
+                        color: #e92063;
+                    }
+                }
+            }
+        }
+
+        &End {
+            display: flex;
+            align-items: center;
+            gap: toRem(12);
+
+            span {
+                @include display-flex-align;
+                gap: toRem(8);
+                @include paragraph-normal-14;
+                color: #64748b;
+                font-size: toRem(13);
+            }
+        }
+    }
+
+    &Hr {
+        border: none;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+        margin: toRem(16) 0;
+    }
+
+    &Head {
+        @include display-flex-align;
+        gap: toRem(12);
+        margin-bottom: toRem(16);
+        padding: toRem(12) toRem(16);
+        background: #f8fafc;
+        border-radius: toRem(8);
+        border: 1px solid #e2e8f0;
+
+        svg {
+            width: toRem(18);
+            height: toRem(18);
+            color: #64748b;
+        }
+
+        &Count {
+            @include font-settings(14, 600);
+            color: #1e293b;
+            background: white;
+            padding: toRem(4) toRem(12);
+            border-radius: toRem(20);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        &Today {
+            background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+            border: 1px solid #fca5a5;
+
+            &Ball {
+                width: toRem(8);
+                height: toRem(8);
+                background: #e92063;
+                border-radius: 50%;
+                box-shadow: 0 0 0 2px rgba(233, 32, 99, 0.2);
+            }
+
+            &Count {
+                background: #e92063;
+                color: white;
+                border: none;
+                box-shadow: 0 2px 4px rgba(233, 32, 99, 0.3);
+            }
+        }
+    }
+
+    &Loading {
+        @include display-flex-center;
+        padding: toRem(40);
+
+        > div {
+            @include loading;
+        }
+    }
+}

@@ -1,0 +1,38 @@
+import { BeEndPoints, BeEndPoints as EndPoints } from '@common/enum';
+import axiosInstance from '@api/axios';
+import { handleAxiosError, handleAxiosResponse, requestHeader } from '@common/utils';
+
+export async function GET(request: Request) {
+    try {
+        const url = new URL(request.url);
+        const searchParams = url.searchParams;
+
+        const response = await axiosInstance.get(EndPoints.BULK_USER_IMPORT + '/', {
+            headers: requestHeader(request),
+            params: searchParams,
+        });
+
+        return handleAxiosResponse(response);
+    } catch (error) {
+        return handleAxiosError(error);
+    }
+}
+
+export async function POST(request: Request) {
+    try {
+        const formData = await request.formData();
+        const response = await axiosInstance.post(BeEndPoints.BULK_USER_IMPORT + '/', formData, {
+            headers: {
+                'Content-Type': request.headers.get('content-type'),
+                ...requestHeader(request),
+            },
+        });
+
+        const responseData = response?.data;
+        return new Response(JSON.stringify(responseData), {
+            status: 200,
+        });
+    } catch (error) {
+        return handleAxiosError(error);
+    }
+}

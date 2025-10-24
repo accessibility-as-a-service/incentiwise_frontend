@@ -1,0 +1,78 @@
+@import '../../styles/base';
+
+.root {
+    @include container-padding(16);
+    background: $grey-100;
+    height: 100%;
+    overflow: auto;
+    scroll-behavior: smooth;
+    background-color: #f2f2f2;
+    &Head {
+        margin-bottom: toRem(12);
+        display: flex;
+        align-items: start;
+        gap: toRem(16);
+        position: relative;
+
+        &Profile {
+            border: toRem(1.5) solid $blue-300;
+            border-radius: 50%;
+            position: absolute;
+            top: toRem(60);
+            left: toRem(30);
+            z-index: 98;
+            padding: 1px;
+            background: white;
+            object-fit: cover;
+            height: toRem(100);
+            width: toRem(100);
+            font-size: toRem(36);
+        }
+
+        &Banner {
+            border-radius: toRem(10);
+            width: 100%;
+            height: 180px;
+        }
+    }
+
+    &Header {
+        margin-bottom: toRem(12);
+        @include display-flex-space;
+        position: fixed;
+        border: 1px solid red;
+
+        &Title {
+            @include header-text;
+        }
+
+        &Right {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: toRem(12);
+
+        &Left {
+            @include display-flex-column;
+            gap: toRem(12);
+            overflow-x: scroll;
+        }
+
+        &Right {
+            @include display-flex-column;
+            gap: toRem(12);
+
+            > div {
+                @include display-flex-column;
+                position: sticky;
+                gap: toRem(12);
+                top: toRem(-15);
+            }
+        }
+    }
+}

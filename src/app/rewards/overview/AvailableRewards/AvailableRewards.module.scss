@@ -1,0 +1,169 @@
+@import '../../../../styles/base';
+
+.root {
+    &Card {
+        padding: toRem(12);
+    }
+
+    &Empty {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(4);
+        height: toRem(230);
+
+        img {
+            margin-bottom: toRem(12);
+        }
+
+        span {
+            @include paragraph-medium-14;
+            text-align: center;
+
+            &:last-child {
+                color: $grey-500;
+            }
+        }
+    }
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(16);
+
+        &Title {
+            @include caption-bold;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: $grey-900;
+        }
+
+        &Right {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+    }
+
+    &YourRewards {
+        @include display-flex-align;
+        @include scroll-gap-bottom;
+
+        gap: toRem(12);
+        overflow: auto;
+
+        &Reward {
+            min-width: toRem(400);
+            padding: 0;
+            overflow: hidden;
+
+            &Top {
+                @include display-flex-column;
+                justify-content: space-between;
+                height: toRem(160);
+                padding: toRem(16);
+
+                &Icon {
+                    @include display-flex-align;
+                    gap: toRem(8);
+
+                    div {
+                        width: toRem(32);
+                        height: toRem(32);
+                        border-radius: 33px;
+                        background: $grey-400;
+                    }
+
+                    span {
+                        @include paragraph-medium-14;
+                        font-size: toRem(20);
+                    }
+                }
+            }
+
+            &Bottom {
+                padding: toRem(12);
+
+                h3 {
+                    @include paragraph-medium-14;
+                    font-size: toRem(20);
+                }
+
+                div {
+                    @include display-flex-space;
+
+                    span {
+                        &:first-child {
+                            @include paragraph-normal-14;
+                        }
+
+                        &:last-child {
+                            @include caption-medium;
+                            color: $red-600;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &AvailableRewards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        &RewardsTop {
+            background: $blue-200;
+            position: relative;
+            z-index: 1;
+
+            &Img {
+                width: 100%;
+                height: toRem(160);
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: -1;
+            }
+        }
+
+        &Purchase {
+            @include display-flex-space;
+            height: toRem(56);
+            padding: toRem(8);
+            border-radius: toRem(8);
+            background: $grey-100;
+            margin: toRem(12);
+
+            & > div {
+                @include display-flex-align;
+                gap: toRem(4);
+
+                svg {
+                    width: toRem(20);
+                    height: toRem(20);
+                }
+
+                span {
+                    @include paragraph-medium-14;
+                    font-size: toRem(20);
+                    margin-top: toRem(2);
+                }
+            }
+        }
+
+        &Footer {
+            @include display-flex-space;
+            padding: toRem(12) toRem(16);
+            border-top: 1px solid $grey-300;
+
+            span {
+                @include caption-normal;
+
+                &:first-child {
+                    color: $grey-900;
+                }
+
+                &:last-child {
+                    color: $grey-700;
+                }
+            }
+        }
+    }
+}

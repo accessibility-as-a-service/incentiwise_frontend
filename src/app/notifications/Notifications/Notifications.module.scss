@@ -1,0 +1,57 @@
+@import '../../../styles/base';
+
+.root {
+    @include card;
+    //height: 100%;
+    overflow: scroll !important;
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        &Title {
+            @include header-text;
+        }
+
+        &Filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: toRem(10);
+        }
+    }
+
+    &Button {
+        @include display-flex-space;
+
+        //display: flex;
+        //justify-content: end;
+
+        > div {
+            @include display-flex-align;
+            @include paragraph-normal-14;
+            gap: toRem(4);
+            color: $blue-600;
+            padding: toRem(8) 0;
+            cursor: pointer;
+        }
+    }
+
+    &Body {
+        @include display-flex-column;
+        gap: toRem(12);
+
+        &Loading {
+            @include loading;
+        }
+    }
+
+    &Loading {
+        @include display-flex-center;
+        height: toRem(400);
+    }
+
+    &Empty {
+        //height: ;
+    }
+}

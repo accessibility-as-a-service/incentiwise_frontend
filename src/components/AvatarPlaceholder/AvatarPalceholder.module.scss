@@ -1,0 +1,16 @@
+@import '../../styles/base';
+
+.root {
+    cursor: pointer;
+    width: toRem(32);
+    height: toRem(32);
+    border-radius: 50%;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    border: 1px solid $grey-400;
+}

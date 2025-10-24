@@ -1,0 +1,51 @@
+@import '../../../../styles/base';
+
+.root {
+    width: 100%;
+    box-sizing: border-box;
+    @include display-flex-column;
+    gap: toRem(8);
+    padding: toRem(8) 0; // Only top/bottom padding, no horizontal padding
+
+    &Subheading {
+        @include subheading;
+        margin-bottom: toRem(8);
+    }
+
+    &PreviewImage {
+        margin: 0 auto toRem(12) auto;
+        position: relative;
+
+        img {
+            width: toRem(100);
+            height: toRem(100);
+            object-fit: cover;
+            border-radius: toRem(12);
+            border: 1px solid $grey-300;
+        }
+
+        &Icon {
+            position: absolute;
+            bottom: toRem(-10);
+            right: toRem(-10);
+            cursor: pointer;
+        }
+    }
+
+    &UploadLabel {
+        margin-bottom: toRem(4);
+    }
+
+    &UploadBox {
+        margin-bottom: toRem(12);
+    }
+
+    &Footer {
+        @include display-flex-align;
+        justify-content: flex-start;
+        margin-top: toRem(12);
+        width: 100%;
+        border-top: 1px solid $grey-300;
+        padding-top: toRem(8);
+    }
+}

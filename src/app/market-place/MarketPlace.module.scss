@@ -1,0 +1,188 @@
+@import '../../styles/base';
+
+.root {
+    padding: toRem(16) calc((100% - toRem(1400)) / 2);
+    max-height: 100vh;
+
+    &Banner {
+        border-radius: toRem(10);
+        width: 100%;
+        height: toRem(250);
+        margin-bottom: toRem(12);
+    }
+
+    &Grid {
+        overflow: auto;
+        overflow-x: hidden;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: toRem(12);
+    }
+
+    &Filters {
+        margin: toRem(12);
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        gap: toRem(16);
+
+        > span {
+            @include display-flex-align;
+            gap: toRem(4);
+            background-color: white;
+            color: $grey-600;
+            padding: toRem(4) toRem(16);
+            border-radius: toRem(50);
+            box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        &Popup {
+            //padding: toRem(8) toRem(3);
+
+            p {
+                font-size: toRem(16);
+                padding: toRem(12);
+                margin: 0;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: $grey-200;
+                }
+            }
+        }
+
+        &Filter {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            max-width: 0;
+            overflow: hidden;
+            transition: max-width 0.2s ease-in-out;
+            background-color: white;
+            height: 100vh;
+
+            &Active {
+                max-width: toRem(300);
+                padding: toRem(8);
+                box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+            }
+        }
+    }
+
+    &Rows {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
+        //align-items: center;
+        //gap: toRem(12);
+        //overflow-x: auto;
+        //flex-wrap: nowrap;
+        width: 100%;
+        //overflow-y: hidden;
+        //-webkit-overflow-scrolling: touch; // smooth scrolling on mobile
+    }
+
+    &Body {
+        //display: flex;
+        //flex-direction: column;
+        //justify-content: center;
+        //margin: toRem(8) 0 toRem(12) 0;
+        padding: 0 !important;
+        border-radius: 0 !important;
+
+        &Top {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: toRem(24) toRem(12);
+
+            &Heading {
+                font-size: toRem(16);
+                font-weight: 600;
+                padding: toRem(4);
+            }
+        }
+
+        &Slidshow {
+            //display: grid;
+            //grid-template-columns: repeat(2, 1fr);
+            ////flex-wrap: nowrap;
+            //overflow-x: auto;
+            //gap: 18px;
+            //scroll-behavior: smooth;
+            //max-width: 100%;
+            padding: toRem(12);
+            display: flex;
+            align-items: center;
+            gap: toRem(12);
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            width: 100%;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+
+            &::-webkit-scrollbar {
+                height: 0;
+            }
+
+            &Body {
+                @include paragraph-normal-14;
+                @include elipsis;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: toRem(8);
+                padding: toRem(12);
+                border: 1px solid $grey-200;
+                min-width: toRem(250);
+
+                &:hover {
+                    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+                }
+
+                &Name {
+                    @include paragraph-medium-20;
+                    font-size: toRem(16);
+                    @include elipsis;
+                }
+
+                > div {
+                    @include display-flex-center;
+                    border-radius: toRem(8);
+                    overflow: hidden;
+                }
+
+                &Img {
+                    width: toRem(200);
+                    height: toRem(200);
+                    object-fit: cover;
+                    border-radius: toRem(8);
+                    transition: scale 0.3s ease-in-out;
+
+                    &:hover {
+                        scale: 1.2;
+                    }
+                }
+            }
+        }
+
+        &More {
+            width: 100%;
+            padding: toRem(12);
+
+            button {
+                margin-bottom: toRem(4);
+                color: $blue-500;
+
+                span {
+                    @include display-flex-center;
+                    gap: toRem(8);
+                }
+            }
+        }
+    }
+}

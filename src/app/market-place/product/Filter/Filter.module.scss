@@ -1,0 +1,124 @@
+@import '../../../../styles/base';
+
+.root {
+    padding: toRem(12);
+    height: 100vh;
+    overflow: scroll;
+
+    &::-webkit-scrollbar {
+        width: toRem(5);
+    }
+
+    &Close {
+        position: absolute;
+        right: toRem(20);
+        top: toRem(4);
+        cursor: pointer;
+    }
+
+    &Hr {
+        border-bottom: 0.1px solid $grey-200;
+        margin: toRem(12) 0;
+    }
+
+    &Title {
+        @include subheading;
+        font-size: toRem(20);
+    }
+
+    &Heading {
+        @include display-flex-align;
+        gap: toRem(16);
+        width: toRem(250);
+
+        button {
+            &:nth-child(1) {
+                color: $blue-500;
+            }
+
+            &:nth-child(1):hover {
+                background: none;
+            }
+        }
+
+        > span {
+            @include font-settings(25, 500);
+        }
+    }
+
+    &Category {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            max-height: toRem(400);
+            overflow: scroll;
+            padding: toRem(4) toRem(8);
+
+            &::-webkit-scrollbar {
+                width: toRem(3);
+            }
+
+            label {
+                @include elipsis;
+                font-size: toRem(16);
+                font-weight: 450;
+                letter-spacing: toRem(0.3);
+                cursor: pointer;
+            }
+
+            span {
+                height: toRem(20);
+                width: toRem(20);
+                border: 1.5px solid $grey-800;
+            }
+        }
+    }
+
+    &Delivery {
+        &Radio {
+            padding: toRem(4) toRem(8);
+            display: flex;
+            flex-direction: column;
+            gap: toRem(8);
+
+            > div {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(16);
+                max-height: toRem(400);
+                overflow: scroll;
+                padding: toRem(4) toRem(8);
+
+                &::-webkit-scrollbar {
+                    width: toRem(3);
+                }
+
+                label {
+                    @include elipsis;
+                    font-size: toRem(16);
+                    font-weight: 450;
+                    letter-spacing: toRem(0.3);
+                }
+
+                span {
+                    height: toRem(20);
+                    width: toRem(20);
+                    border: 1.5px solid $grey-800;
+                }
+            }
+        }
+    }
+
+    &Amount {
+        &Box {
+            @include display-flex-align;
+            gap: toRem(12);
+            margin-top: toRem(12);
+        }
+    }
+}

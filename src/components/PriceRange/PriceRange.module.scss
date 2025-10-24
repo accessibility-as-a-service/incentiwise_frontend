@@ -1,0 +1,26 @@
+@import '../../styles/base';
+/* Import Google Font - Poppins */
+
+.root {
+    border-radius: 10px;
+
+    &Priceinput {
+        @include display-flex-align;
+        gap: toRem(8);
+        max-width: toRem(200);
+
+        &Field {
+            input {
+                max-width: toRem(200);
+                outline: none;
+                border-radius: 5px;
+                -moz-appearance: textfield;
+            }
+        }
+    }
+
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+    }
+}

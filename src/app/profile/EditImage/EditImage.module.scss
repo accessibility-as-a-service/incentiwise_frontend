@@ -1,0 +1,60 @@
+@import '../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-column;
+        align-items: center;
+        gap: toRem(10);
+
+        &Div {
+            width: toRem(96) !important;
+            height: toRem(96) !important;
+            font-size: toRem(36) !important;
+        }
+
+        &Img {
+            cursor: pointer;
+            width: toRem(96);
+            height: toRem(96);
+            border-radius: toRem(8);
+            object-fit: cover;
+        }
+
+        &Edit {
+            @include display-flex-center;
+            gap: toRem(5);
+        }
+    }
+
+    &Bottom {
+        @include display-flex-column;
+        align-items: center;
+        margin-top: toRem(25);
+        gap: toRem(5);
+
+        &Name {
+            span {
+                @include subheading;
+            }
+        }
+
+        &Email {
+            span {
+                @include caption-normal;
+            }
+        }
+    }
+}
+
+.modal {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.image {
+    height: toRem(500);
+    width: toRem(500);
+    object-fit: cover;
+    border-radius: toRem(12);
+}

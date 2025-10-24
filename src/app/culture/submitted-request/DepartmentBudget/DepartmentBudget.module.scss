@@ -1,0 +1,235 @@
+@import '../../../../styles/base';
+
+.root {
+    padding: 0;
+
+    &Header {
+        display: grid;
+        padding: toRem(12) toRem(16);
+        grid-template-columns: 1fr 1fr;
+
+        &Approved {
+            grid-template-columns: 2.6fr 1fr;
+        }
+
+        &Title {
+            @include paragraph-demibold-20;
+        }
+
+        &Icon {
+            @include display-flex-center;
+            width: toRem(48);
+            height: toRem(48);
+            border-radius: toRem(33);
+
+            svg {
+                width: toRem(32);
+                height: toRem(32);
+            }
+
+            &Approved {
+                background: $green-100;
+
+                svg {
+                    path {
+                        fill: $green-500;
+                    }
+                }
+            }
+
+            &Pending {
+                background: $yellow-100;
+
+                svg {
+                    path {
+                        fill: $yellow-500;
+                    }
+                }
+            }
+
+            &Rejected {
+                background: $red-100;
+
+                svg {
+                    path {
+                        fill: $red-500;
+                    }
+                }
+            }
+
+            &Awaiting {
+                background: $blue-100;
+
+                svg {
+                    path {
+                        fill: $blue-500;
+                    }
+                }
+            }
+
+            &Overdue {
+                background: $red-100;
+
+                svg {
+                    path {
+                        fill: $red-500;
+                    }
+                }
+            }
+        }
+
+        &Left {
+            &Top {
+                display: grid;
+                grid-template-columns: auto 1fr toRem(24);
+                align-items: center;
+                gap: toRem(12);
+                margin-bottom: toRem(16);
+
+                &Left {
+                    @include display-flex-column;
+                    gap: toRem(4);
+                }
+            }
+
+            &Bottom {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+
+                &Item {
+                    @include display-flex-column;
+
+                    &Top {
+                        @include paragraph-normal-14;
+                        color: $grey-600;
+                    }
+
+                    &Bottom {
+                        @include paragraph-demibold-20;
+                    }
+                }
+            }
+        }
+
+        &Right {
+            width: 100%;
+
+            &Open {
+                display: grid;
+                grid-template-rows: toRem(24) 1fr;
+                gap: toRem(4);
+
+                &More {
+                    width: 100%;
+                    display: flex;
+                    justify-content: flex-end;
+                }
+            }
+
+            svg {
+                width: toRem(20);
+                height: toRem(20);
+                margin: toRem(-3) toRem(8) 0 0;
+            }
+
+            &Bottom {
+                @include display-flex-column;
+                padding: toRem(12);
+                width: 100%;
+                height: 100%;
+
+                &Top {
+                    @include display-flex-align;
+
+                    &Points {
+                        @include paragraph-demibold-20;
+                        margin-right: toRem(4);
+                    }
+
+                    &Span {
+                        @include paragraph-semibold;
+                    }
+                }
+
+                &Bottom {
+                    @include display-flex-space;
+                    margin-top: toRem(8);
+
+                    span {
+                        @include paragraph-medium-14;
+                    }
+                }
+            }
+        }
+
+        &Bottom {
+            border-top: 1px solid $grey-300;
+            padding: toRem(12) toRem(16);
+            display: grid;
+            grid-template-columns: toRem(18) 1fr 1fr 1fr 1fr;
+            gap: toRem(24);
+            cursor: pointer;
+
+            &Cheveron {
+                transform: rotate(180deg);
+                transition: 0.3s;
+
+                &Open {
+                    transform: rotate(270deg);
+                    transition: 0.3s;
+                }
+            }
+
+            span {
+                @include paragraph-normal-14;
+
+                &:last-child {
+                    @include display-flex-align;
+                    gap: toRem(4);
+                }
+            }
+
+            &Open {
+                border: 1px solid $grey-300;
+                margin: 0 toRem(16);
+                border-radius: toRem(8);
+                grid-template-columns: toRem(18) 1fr 1fr;
+                gap: toRem(12);
+            }
+        }
+    }
+
+    &Body {
+        @include display-flex-column;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+
+        &Open {
+            max-height: toRem(500);
+        }
+
+        &Item {
+            display: grid;
+            grid-template-columns: toRem(48) 0.95fr 1fr;
+            gap: toRem(12);
+            padding: toRem(12) 0;
+
+            &Ele {
+                @include display-flex-align;
+                @include paragraph-normal-14;
+                gap: toRem(12);
+
+                &:last-child {
+                    gap: toRem(4);
+
+                    svg {
+                        width: toRem(20);
+                        height: toRem(20);
+                        margin-top: toRem(-2);
+                    }
+                }
+            }
+        }
+    }
+}

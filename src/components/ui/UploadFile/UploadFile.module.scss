@@ -1,0 +1,73 @@
+@import '../../../styles/base';
+
+.root {
+    &File {
+        @include absolute-center;
+        //position: absolute;
+        //top: 50%;
+        //right: 50%;
+        min-height: toRem(144) !important;
+    }
+
+    &Upload {
+        @include display-flex-column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(12);
+        background: $blue-100 !important;
+        height: toRem(144);
+        position: relative;
+
+        &Input {
+            @include absolute-center;
+            min-height: toRem(144) !important;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        &Bottom {
+            @include display-flex-column;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(4);
+
+            span {
+                &:first-child {
+                    @include paragraph-normal-14;
+                    color: $grey-900;
+                }
+
+                color: $grey-500;
+            }
+        }
+    }
+}
+
+.uploadContainer {
+    position: relative;
+    display: inline-block;
+}
+
+.previewImage {
+    width: 100%;
+    height: auto;
+    border-radius: toRem(10);
+}
+
+.hiddenInput {
+    display: none;
+}
+
+.iconLabel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: toRem(10);
+    right: toRem(10);
+    cursor: pointer;
+    background-color: white;
+    border-radius: 50%;
+    padding: 0.25rem;
+    box-shadow: 0 0 toRem(4) rgba(0, 0, 0, 0.2);
+}

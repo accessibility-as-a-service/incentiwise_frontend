@@ -1,0 +1,104 @@
+@import '../../../../../styles/base';
+
+.root {
+    color: $grey-900;
+
+    &Header {
+        @include display-flex-space;
+        border-bottom: 1px solid $grey-300;
+        padding-bottom: toEm(12);
+        margin-bottom: toEm(12);
+
+        span {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+
+        &Left {
+            @include display-flex-align;
+            gap: toEm(8);
+
+            button {
+                span {
+                    @include display-flex-center;
+                }
+            }
+        }
+    }
+
+    &Top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        align-items: center;
+        gap: toEm(12);
+        margin: toEm(16) 0;
+    }
+
+    &Body {
+        @include card;
+        padding: 0;
+
+        &Name {
+            @include display-flex-column;
+
+            span {
+                &:first-child {
+                    font-weight: 500;
+                }
+
+                &:last-child {
+                    color: $grey-600;
+                }
+            }
+        }
+
+        &Title {
+            font-weight: 500;
+        }
+
+        &Grid {
+            display: grid;
+            grid-template-columns: toRem(36) 1fr 1fr 1fr 1fr;
+            align-items: center;
+            gap: toRem(12);
+            border-bottom: 1px solid $grey-300;
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+
+        &Header {
+            padding: toRem(4) toRem(12);
+            height: toRem(48);
+            background: $grey-100;
+        }
+
+        &Item {
+            padding: toRem(12);
+        }
+
+        &Emps {
+            max-height: toRem(530);
+            overflow: auto;
+        }
+
+        &ErrorBlock {
+            width: 100%;
+            grid-column: 4/6;
+            display: grid;
+            grid-template-columns: toRem(18) 1fr toRem(50);
+            gap: toRem(8);
+            align-items: center;
+
+            &Text {
+                @include display-flex-column;
+            }
+        }
+    }
+
+    &Footer {
+        @include display-flex-space;
+        margin-top: toRem(12);
+    }
+}

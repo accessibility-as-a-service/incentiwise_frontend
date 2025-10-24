@@ -1,0 +1,339 @@
+@import '../../styles/base';
+
+.root {
+    padding: toRem(16) calc((100% - toRem(1400)) / 2);
+
+    &Note {
+        span {
+            @include display-flex-center;
+            color: #cc4500;
+            padding: toRem(16) toRem(0);
+            gap: toRem(4);
+        }
+    }
+
+    &Hr {
+        border-bottom: 0.1px solid $grey-200;
+        margin: toRem(12) 0;
+    }
+
+    &Head {
+        margin-bottom: toRem(12);
+
+        span {
+            @include subheading;
+        }
+    }
+
+    &Body {
+        @include display-flex-align;
+        align-items: start;
+        gap: toRem(24);
+
+        &Left {
+            width: 70%;
+            padding: toRem(24) !important;
+            box-shadow:
+                rgba(17, 17, 26, 0.05) 0px 1px 0px,
+                rgba(17, 17, 26, 0.1) 0px 0px 8px;
+
+            &Cat {
+                @include section-heading-semibold;
+            }
+
+            &Center {
+                display: grid;
+                grid-template-columns: toRem(50) toRem(130) 1fr toRem(100);
+                gap: toRem(24);
+
+                &Checkbox {
+                    @include display-flex-center;
+                    height: 100%;
+
+                    > input {
+                        height: toRem(15);
+                        width: toRem(15);
+                    }
+                }
+
+                &Img {
+                    img {
+                        object-fit: cover;
+                        border-radius: toRem(12);
+                        height: toRem(120);
+                        width: toRem(120);
+                    }
+                }
+
+                &Desc {
+                    display: flex;
+                    flex-direction: column;
+                    gap: toRem(8);
+
+                    &First {
+                        display: flex;
+                        flex-direction: column;
+                        gap: toRem(6);
+                        align-items: start;
+
+                        &Name {
+                            @include font-settings(17, 500);
+                            //letter-spacing: toRem(0.5);
+                        }
+
+                        &Qty {
+                            color: $grey-500;
+                            font-size: toRem(14);
+                        }
+
+                        &Category {
+                            @include paragraph-medium-14;
+                            font-size: toRem(12);
+                            border: 1px solid $grey-300;
+                            padding: toRem(0) toRem(12);
+                            border-radius: toRem(50);
+                            width: auto;
+                        }
+                    }
+
+                    //> div {
+                    //    @include display-flex-align;
+                    //    gap: toRem(24);
+                    //
+                    //}
+
+                    &Price {
+                        display: flex;
+                        flex-direction: column;
+                        gap: toRem(8);
+
+                        > span {
+                            @include paragraph-medium-14;
+                        }
+
+                        > div {
+                            @include display-flex-align;
+                            flex-wrap: wrap;
+                            gap: toRem(8);
+                            > label {
+                                svg {
+                                    height: toRem(25);
+                                    width: toRem(25);
+                                }
+                            }
+                        }
+
+                        button {
+                            padding: toRem(10);
+                            min-height: auto;
+                            border-radius: toRem(10);
+                        }
+                    }
+
+                    &Delivary {
+                        color: $grey-600;
+                    }
+
+                    &Qty {
+                        @include display-flex-align;
+                        margin-top: toRem(8);
+
+                        > span {
+                            @include paragraph-medium-14;
+                            margin-right: toRem(8);
+                        }
+
+                        input {
+                            text-align: center;
+                            width: toRem(40);
+                            height: toRem(36);
+                            min-height: toRem(36);
+                            border: none;
+                            border-radius: 0;
+                            color: black;
+                            font-weight: 500;
+                            cursor: auto;
+                            font-size: toRem(16);
+
+                            &::-webkit-inner-spin-button {
+                                -webkit-appearance: none;
+                                margin: 0;
+                            }
+                        }
+
+                        button {
+                            @include display-flex-center;
+                            border-radius: toRem(10);
+                            padding: toRem(6);
+                            max-height: none !important;
+                            height: toRem(30);
+                            min-height: toRem(30);
+                        }
+                    }
+                }
+
+                &Delete {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    text-align: center;
+                    align-items: center;
+
+                    svg {
+                        cursor: pointer;
+                        height: toRem(20);
+                        width: toRem(20);
+                    }
+
+                    > div {
+                        display: flex;
+                        flex-direction: column;
+
+                        > :first-child {
+                            color: $grey-500;
+                            font-size: toRem(14);
+                        }
+
+                        > :last-child {
+                            color: $blue-500;
+                            font-size: toRem(18);
+                            font-weight: 600;
+                        }
+                    }
+                }
+            }
+
+            &Bottom {
+                text-align: end;
+                button {
+                    span {
+                        @include display-flex-align;
+                        gap: toRem(12);
+                    }
+                    svg {
+                        height: toRem(16);
+                        width: toRem(16);
+                        path {
+                            stroke: white;
+                        }
+                    }
+                }
+            }
+        }
+
+        &Right {
+            box-shadow:
+                rgba(17, 17, 26, 0.05) 0px 1px 0px,
+                rgba(17, 17, 26, 0.1) 0px 0px 8px;
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(8);
+
+            &Heading {
+                @include font-settings(20, 500);
+            }
+
+            &Price {
+                @include display-flex-space;
+
+                &Name {
+                    @include font-settings(17, 500);
+                }
+
+                &Total {
+                    font-size: toRem(18);
+                    font-weight: 600;
+                }
+
+                &Value {
+                    font-size: toRem(18);
+                    font-weight: 500;
+                }
+
+                &Count {
+                }
+            }
+
+            &Qty {
+                color: $grey-500;
+                font-size: toRem(14);
+            }
+        }
+    }
+
+    &Empty {
+        padding: toRem(40);
+        display: flex;
+        flex-direction: column;
+        gap: toRem(20);
+        align-items: center;
+        width: 40%;
+        margin: auto;
+
+        &Icon {
+            @include display-flex-center;
+            background-color: $grey-150;
+            padding: toRem(20);
+            border-radius: 50%;
+
+            svg {
+                height: toRem(40);
+                width: toRem(40);
+            }
+        }
+
+        &Desc {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: toRem(8);
+
+            &Text {
+                font-size: toRem(18);
+                font-weight: 500;
+            }
+
+            &Texttwo {
+                color: $grey-500;
+                font-size: toRem(14);
+            }
+        }
+
+        &Note {
+            @include display-flex-center;
+            color: #cc4500;
+            padding: toRem(16) toRem(0);
+            gap: toRem(4);
+            width: 80%;
+            text-align: center;
+            border: 1px solid $orange-300;
+            border-radius: toRem(10);
+            font-size: toRem(14);
+            background-color: $orange-100;
+        }
+
+        button {
+            width: toRem(300);
+
+            > span {
+                @include display-flex-align;
+                gap: toRem(12);
+
+                svg {
+                    height: toRem(16);
+                    width: toRem(16);
+
+                    path {
+                        stroke: white;
+                    }
+                }
+            }
+        }
+    }
+
+    &Loading {
+        @include loading;
+        height: 90dvh;
+    }
+}

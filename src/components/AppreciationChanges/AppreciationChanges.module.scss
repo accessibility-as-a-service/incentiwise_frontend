@@ -1,0 +1,55 @@
+@import '../../styles/base';
+
+.root {
+    &Text2 {
+        @include paragraph-normal-14;
+        color: $grey-600;
+    }
+
+    &Section {
+        &One {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+
+            &Card {
+                @include display-flex-column;
+                border-right: 1px solid $grey-300;
+                padding: 0 toRem(16) 0 toRem(16);
+
+                &:first-child {
+                    padding-left: 0;
+                }
+
+                &:last-child {
+                    border-right: none;
+                    padding-right: 0;
+                }
+
+                h2 {
+                    @include heading;
+                }
+
+                &Middle {
+                    margin-bottom: toRem(16);
+
+                    span {
+                        @include paragraph-normal-14;
+
+                        &:last-child {
+                            color: $grey-600;
+                        }
+                    }
+                }
+
+                &Footer {
+                    padding-top: toRem(12);
+                    border-top: 1px solid $grey-300;
+                }
+
+                &Btm {
+                    width: fit-content;
+                }
+            }
+        }
+    }
+}

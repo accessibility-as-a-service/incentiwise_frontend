@@ -1,0 +1,55 @@
+@import '../../styles/base';
+
+.root {
+    max-height: toRem(400);
+    overflow: scroll;
+
+    &Body {
+        display: flex;
+        align-items: center;
+        gap: toRem(16);
+
+        &Image {
+            position: relative;
+
+            &Icon {
+                position: absolute;
+                bottom: 5px;
+                right: -5px;
+                border: 1px solid red;
+            }
+
+            img {
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            div {
+                height: toRem(50);
+                width: toRem(50);
+            }
+        }
+
+        &Details {
+            display: flex;
+            flex-direction: column;
+            //gap: toRem(4);
+
+            &Name {
+                @include paragraph-semibold;
+                //font-size: toRem(18);
+                //font-weight: 500;
+                //color: black;
+            }
+
+            &Job {
+                @include paragraph-normal-14;
+                color: $grey-500;
+            }
+        }
+    }
+
+    &Loading {
+        @include loading;
+    }
+}

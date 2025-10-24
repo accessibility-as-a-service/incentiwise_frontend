@@ -1,0 +1,96 @@
+@import '../../styles/base';
+
+.root {
+    @include display-flex-column;
+    padding: toRem(12);
+    gap: toRem(8);
+
+    &Header {
+        @include display-flex-space;
+        min-height: toRem(34);
+
+        &Title {
+            @include caption-bold;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: $grey-500;
+        }
+    }
+
+    &Body {
+        @include display-flex-column;
+        gap: toRem(12);
+
+        &Points {
+            display: flex;
+            align-items: flex-end;
+
+            svg {
+                width: toRem(32);
+                height: toRem(32);
+            }
+
+            span {
+                @include heading;
+                margin: 0 toRem(4) toRem(-6) toRem(8);
+            }
+
+            small {
+                @include paragraph-normal-14;
+                color: $grey-600;
+            }
+
+            &Right {
+                span {
+                    @include paragraph-semibold;
+                    margin-left: toRem(4);
+                }
+
+                small {
+                    @include paragraph-normal-14;
+                    color: $grey-600;
+                }
+            }
+        }
+
+        &Item {
+            @include display-flex-space;
+        }
+
+        &Footer {
+            &Left {
+                @include display-flex-align;
+                gap: toRem(8);
+
+                small {
+                    color: $grey-600;
+                    @include paragraph-normal-14;
+                }
+            }
+
+            &Right {
+                @include paragraph-normal-14;
+            }
+        }
+    }
+
+    &YourPoint {
+        @include display-flex-space;
+        padding-top: toRem(12);
+        border-top: 1px solid $grey-300;
+
+        & > div {
+            @include display-flex-align;
+            gap: toRem(4);
+
+            span {
+                @include paragraph-medium-14;
+            }
+
+            small {
+                @include paragraph-normal-14;
+                color: $grey-600;
+            }
+        }
+    }
+}

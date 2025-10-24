@@ -1,0 +1,49 @@
+@import '../../styles/base';
+
+.root {
+    display: flex;
+    flex-direction: row;
+    // justify-content: space-around;
+    width: 100%;
+    height: toRem(400);
+    gap: toRem(8);
+
+    &CropperContainer {
+        height: 100%;
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: toRem(8);
+        &Crop {
+            height: 88%;
+            > div {
+                height: 100%;
+                width: 100%;
+            }
+            &Img {
+                height: 100%;
+                width: auto;
+            }
+        }
+    }
+    &UploadContainer {
+        height: 100%;
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: toRem(8);
+        > div {
+            height: 88%;
+            width: 100%;
+        }
+
+        &Img {
+            height: 100%;
+            width: 100%;
+            object-fit: contain;
+        }
+    }
+}

@@ -1,0 +1,77 @@
+@import '../../styles/base';
+
+.root {
+    padding: 0 !important;
+    display: grid;
+    grid-template-columns: toRem(0) 1fr;
+
+    &Left {
+        position: relative;
+        width: toRem(140);
+        overflow: hidden;
+
+        &Curve {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        &Points {
+            @include absolute-center;
+            @include display-flex-center;
+
+            gap: toRem(8);
+            background: $white;
+            padding: toRem(8);
+            border-radius: toRem(8);
+            z-index: 2;
+
+            svg {
+                width: toRem(20);
+                height: toRem(20);
+            }
+
+            span {
+                @include paragraph-demibold-20;
+            }
+        }
+    }
+
+    &Right {
+        @include display-flex-center;
+        flex-direction: column;
+        text-align: center;
+
+        gap: toRem(8);
+
+        padding: toRem(16);
+
+        &Curve {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        &Top {
+            z-index: 1;
+            @include display-flex-align;
+            gap: toRem(8);
+
+            span {
+                @include paragraph-semibold;
+            }
+        }
+
+        p {
+            @include paragraph-semibold;
+        }
+
+        span {
+            @include paragraph-normal-14;
+        }
+
+        &Desc {
+        }
+    }
+}

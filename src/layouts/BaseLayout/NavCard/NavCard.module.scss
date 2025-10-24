@@ -1,0 +1,122 @@
+@import '../../../styles/base';
+
+.root {
+    //@include display-flex-align;
+    display: flex;
+    align-items: start;
+    gap: toRem(20);
+    padding: toEm(10) toEm(12);
+    color: $grey-900;
+    border-radius: toRem(6);
+    font-size: toRem(15);
+    &:hover {
+        background: #f2f2f2;
+    }
+
+    &:focus,
+    &:active,
+    &:visited {
+        color: $grey-900;
+    }
+
+    &Icon {
+        display: flex;
+        align-items: start;
+
+        svg {
+            height: toRem(25);
+            width: toRem(25);
+        }
+
+        &Active {
+            svg {
+                stroke: $blue-600;
+            }
+        }
+
+        &Storke {
+            path {
+                stroke: $blue-500;
+                fill: white;
+            }
+        }
+    }
+}
+
+.body {
+    @include paragraph-medium-14;
+    display: flex;
+    align-items: center;
+    gap: toRem(16);
+    // width: 100%;
+    color: $grey-900;
+    border-radius: toRem(6);
+    padding-right: toRem(12);
+    font-size: toRem(15);
+    //text-align: center;
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+        background: #f2f2f2;
+    }
+
+    &Active {
+        // box-shadow: 2px 2px 4px 0px rgba(0, 0, 0, 0.05);
+        background: $blue-100;
+        color: $blue-600;
+        border: 1px solid $blue-300;
+
+        &:hover {
+            background-color: $blue-100;
+        }
+    }
+
+    &C {
+        max-height: toRem(0);
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+        display: flex;
+        gap: toRem(4);
+        margin-left: toRem(28);
+        // padding-top: toRem(8);
+        // margin-top: toRem(8);
+    }
+
+    &Child {
+        max-height: toRem(150);
+        display: flex;
+        align-items: center;
+        gap: toRem(4);
+        padding-top: toRem(8);
+
+        &Li {
+            margin-left: toRem(12);
+            display: flex;
+            flex-direction: column;
+            gap: toRem(4);
+            justify-content: start;
+
+            a {
+                @include display-flex-align;
+                gap: toRem(12);
+                padding: toRem(4);
+                color: $grey-700;
+            }
+
+            span {
+                padding: toRem(4) toRem(8);
+                border-radius: toRem(6);
+                cursor: pointer;
+
+                &:hover {
+                    background-color: #f2f2f2;
+                }
+            }
+        }
+    }
+
+    &Icon {
+        @include display-flex-center;
+    }
+}

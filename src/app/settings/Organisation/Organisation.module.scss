@@ -1,0 +1,68 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(12);
+
+    &Header {
+        @include header-text;
+        padding: toRem(8);
+    }
+
+    &Input {
+        h3 {
+            @include paragraph-medium-14;
+            margin-bottom: toRem(8);
+        }
+    }
+
+    &Banner {
+        &Image {
+            border-radius: toRem(10);
+            width: 100%;
+            height: toRem(150);
+            margin-bottom: toRem(10);
+        }
+
+        h3 {
+            @include paragraph-medium-14;
+            margin-bottom: toRem(8);
+        }
+
+        img {
+            object-fit: cover;
+            border-radius: toRem(10);
+        }
+
+        &Button {
+            text-align: end;
+        }
+    }
+
+    &Personalisation {
+        background: $grey-100;
+        padding: toRem(64) toRem(64) 0 toRem(64);
+
+        &Title {
+            padding: toRem(24) toRem(28);
+        }
+
+        &Card {
+            cursor: not-allowed;
+            border-bottom: none;
+            border-radius: toRem(12) toRem(12) 0 0;
+            padding: 0;
+        }
+
+        &Nav {
+            padding: 0;
+            width: 103%;
+            scale: 0.9;
+            margin-left: toRem(-15);
+
+            &Content {
+                padding: toRem(8) 0 toRem(8) 0;
+            }
+        }
+    }
+}

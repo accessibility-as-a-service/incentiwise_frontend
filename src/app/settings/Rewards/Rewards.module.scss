@@ -1,0 +1,66 @@
+@import '../../../styles/base';
+
+.root {
+    &Header {
+        @include header-text;
+        padding: toRem(8);
+        margin-bottom: toRem(12);
+    }
+
+    &TextGrey {
+        @include paragraph-normal-14;
+        color: $grey-600;
+    }
+
+    &Text {
+        @include font-settings(14, 400, 1.5);
+        color: $grey-900;
+    }
+
+    &Switch {
+        label {
+            @include paragraph-medium-14;
+        }
+    }
+
+    &First {
+        display: grid;
+        grid-template-columns: 1fr toRem(40) toRem(40);
+    }
+
+    &Third {
+        padding: toRem(8);
+        @include display-flex-column;
+        gap: toRem(12);
+
+        &Item {
+            @include display-flex-space;
+            margin: 0 toRem(12);
+        }
+    }
+
+    &Item {
+        display: grid;
+        grid-template-columns: 1.25fr 2fr;
+        padding: toRem(16) toRem(8);
+        border-bottom: 1px solid $grey-300;
+
+        h4 {
+            @include paragraph-medium-14;
+        }
+
+        &Right {
+            width: 100%;
+        }
+    }
+
+    &RewardTypes {
+        grid-template-columns: 1fr;
+        gap: toRem(24);
+
+        &Bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+}

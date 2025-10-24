@@ -1,0 +1,857 @@
+@import '../../../../styles/base';
+
+.root {
+    min-height: fit-content;
+    max-height: fit-content;
+    padding: toRem(8);
+    transition: max-height 1s ease-in-out;
+    overflow: hidden;
+    border: none !important;
+    // box-shadow: rgbWa(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+    border-radius: toRem(20) !important;
+
+    &Expand {
+        max-height: toRem(900);
+    }
+
+    //&Hr {
+    //  border-bottom: 0.1px solid $grey-200;
+    //  margin: toRem(12) 0;
+    //}
+
+    &Comments {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        padding: toRem(12);
+        max-height: toRem(700);
+        //overflow: auto;
+        overflow-y: auto;
+
+        &Input {
+            display: flex;
+            // justify-content: space-between;
+            align-items: center;
+            gap: toRem(12);
+
+            &Div {
+                display: flex;
+                align-items: center;
+                gap: toRem(12);
+                position: relative;
+                width: 100%;
+
+                input {
+                    border-radius: toRem(12) !important;
+                    user-select: none;
+                    background: transparent;
+                    border-radius: none !important;
+                    z-index: 0;
+                }
+
+                &Send {
+                    position: absolute;
+                    left: 95%;
+                    top: 10;
+                    display: flex;
+                    align-items: center;
+                    cursor: pointer;
+                    z-index: 1;
+                }
+            }
+
+            :active,
+            :focus {
+                outline: none;
+                box-shadow: none;
+            }
+        }
+
+        &Users {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(12);
+
+            &Name {
+                @include display-flex-space;
+
+                &Icon {
+                    @include display-flex-align;
+                    gap: toRem(4);
+
+                    > span {
+                        @include paragraph-normal-14;
+                        color: $grey-500;
+                    }
+
+                    :nth-child(2) {
+                        @include display-flex-align;
+                        cursor: pointer;
+                    }
+
+                    &Popup {
+                        padding: toRem(8) toRem(3);
+
+                        p {
+                            padding: toRem(6) toRem(8);
+                            margin: 0;
+                            cursor: pointer;
+                        }
+                    }
+                }
+            }
+
+            &Message {
+                @include elipsis;
+                margin-left: toRem(40);
+                width: 80%;
+
+                span {
+                    @include paragraph-normal-14;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    word-break: break-word;
+                    white-space: normal;
+                    max-height: calc(1.6em * 3);
+                    line-height: 1.6;
+                }
+            }
+
+            &Buttons {
+                @include display-flex-align;
+                gap: toRem(16);
+                margin-left: toRem(40);
+
+                > span {
+                    @include paragraph-medium-14;
+                    cursor: pointer;
+                    color: $grey-500;
+                    user-select: none;
+                }
+
+                &Reply {
+                    @include paragraph-normal-14;
+                }
+            }
+
+            &Reply {
+                padding-left: toRem(40);
+            }
+        }
+
+        &Loading {
+            @include loading;
+        }
+    }
+
+    &Top {
+        padding: 0;
+        border: none;
+        //background: $blue-100;
+
+        &Header {
+            @include display-flex-space;
+            align-items: center;
+            padding: 0;
+
+            &Right {
+                @include display-flex-align;
+                gap: toRem(12);
+                padding-right: toRem(12);
+
+                &To {
+                    @include paragraph-medium-14;
+                }
+            }
+
+            &Ic {
+                @include display-flex-center;
+                width: toRem(18);
+                height: toRem(18);
+                background: $white;
+                border-radius: 50%;
+                padding: toRem(2);
+                cursor: pointer;
+                border: 1px solid transparent;
+
+                path {
+                    fill: $grey-500;
+                }
+
+                &Pinned {
+                    border-color: $yellow-300;
+                    background: $yellow-100;
+
+                    path {
+                        fill: $yellow-500;
+                    }
+                }
+            }
+
+            &Left {
+                // height: toRem(56);
+                padding: toRem(12);
+                display: flex;
+                align-items: center;
+                gap: toRem(8);
+
+                img {
+                    border-radius: 50%;
+                }
+
+                &Created {
+                    @include display-flex-center;
+                    @include paragraph-normal-14;
+                    color: $grey-500;
+                    gap: toRem(6);
+
+                    span {
+                        background-color: $grey-400;
+                        height: toRem(4);
+                        width: toRem(4);
+                        border-radius: 50%;
+                    }
+                }
+
+                &C {
+                    @include display-flex-column;
+                    gap: toRem(6);
+
+                    &Badge {
+                        @include display-flex-align;
+                        gap: toRem(16);
+
+                        &Head {
+                            @include font-settings(18, 500);
+                        }
+
+                        &Point {
+                            @include font-settings(14, 600);
+                            @include display-flex-align;
+                            background-color: $yellow-100;
+                            border: 1px solid $yellow-500;
+                            border-radius: toRem(8);
+                            padding: toRem(4) toRem(8);
+                            gap: toRem(4);
+                            color: $yellow-800;
+                            //background-color: $blue-600;
+                        }
+                    }
+                }
+
+                &Center {
+                    @include display-flex-align;
+                    gap: toRem(12);
+
+                    &Sender {
+                        > div {
+                            > :first-child {
+                                //border: 1px solid red;
+                            }
+                        }
+                    }
+
+                    &Receiver {
+                        display: flex;
+                        color: $blue-600;
+                        margin-left: 12px;
+
+                        > div {
+                            margin-left: -8px;
+                            // border: 1px solid red;
+                        }
+                    }
+
+                    &Span {
+                        font-size: toRem(14);
+                        color: $grey-700;
+                        line-height: 1;
+
+                        svg {
+                            height: toRem(14);
+                            width: toRem(14);
+                        }
+                    }
+
+                    &Name {
+                        font-weight: 500;
+                    }
+
+                    &More {
+                        @include display-flex-align;
+                        gap: toRem(6);
+                        @include paragraph-normal-14;
+                        cursor: pointer;
+                        color: $grey-500;
+                    }
+                }
+            }
+        }
+
+        &Modal {
+            > div {
+                padding: 0 !important;
+            }
+        }
+    }
+
+    &Details {
+        margin-left: toRem(55);
+        // background: linear-gradient(90deg, #f9f9ff 0%, #e0f7fa 100%);
+        background: $blue-100;
+        width: 85%;
+        padding: toRem(12);
+        border-radius: toRem(12);
+        margin-top: toRem(12);
+
+        &Text {
+            @include paragraph-medium-20;
+            font-size: toRem(16);
+            //@include paragraph-medium-14;
+            margin-bottom: toRem(4);
+        }
+
+        &Tags {
+            display: flex;
+            align-items: center;
+            gap: toRem(8);
+
+            span {
+                @include paragraph-normal-14;
+                font-size: toRem(12);
+                font-weight: 500;
+                padding: toRem(2) toRem(8);
+                border-radius: toRem(50);
+                // letter-spacing: 1.6px;
+                background-color: $blue-200;
+                color: $blue-700;
+            }
+        }
+    }
+
+    &Content {
+        margin: toRem(4) toRem(5);
+        //@include display-f0lex-center;
+        //min-height: toRem(200);
+        //height: fit-content;
+        //border: 1px solid $grey-300;
+        border-radius: toEm(8);
+        position: relative;
+        //padding: toRem(32);
+        //box-sizing: content-box;
+        //background: $blue-200;
+
+        &Theme {
+            @include display-flex-center;
+            gap: toRem(8);
+            margin-bottom: toRem(20);
+
+            button {
+                @include display-flex-center;
+                width: toRem(40);
+                height: toRem(32);
+                border-radius: toRem(4);
+            }
+        }
+
+        &Div {
+            //@include display-flex-column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 100%;
+            z-index: 2;
+        }
+
+        &Curve {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        &Options {
+            @include display-flex-center;
+        }
+
+        &Option {
+            @include display-flex-center;
+            @include paragraph-medium-14;
+
+            height: toRem(32);
+            padding: toRem(12);
+            background: $white;
+            border: 1px solid $grey-300;
+
+            &:first-child {
+                border-radius: toRem(6) 0 0 toRem(6);
+            }
+
+            &:last-child {
+                border-radius: 0 toRem(6) toRem(6) 0;
+            }
+
+            &Active {
+                background: $blue-100;
+                color: $blue-700;
+                border: 1px solid $blue-700 !important;
+            }
+        }
+
+        &TextInput {
+            border: none;
+            background: transparent;
+            width: 100%;
+
+            &::placeholder {
+                @include font-settings(26, 500, 1.4);
+                color: $blue-400;
+            }
+        }
+
+        h1,
+        &TextInput {
+            @include font-settings(28, 600, 1.4);
+            margin-top: toRem(12);
+            text-align: center;
+            color: $blue-900;
+        }
+
+        &Points {
+            @include display-flex-column;
+            align-items: center;
+
+            &Available {
+                @include paragraph-normal-14;
+                color: $grey-500;
+                text-align: center;
+                display: block;
+                margin-top: toRem(8);
+            }
+        }
+
+        &Card {
+            //margin: toRem(16) auto auto auto;
+            display: flex;
+
+            &Points {
+                @include display-flex-center;
+                gap: toRem(8);
+                background: $white;
+                width: fit-content;
+                margin: auto;
+                padding: toRem(8) toRem(16);
+                border-radius: toRem(12);
+
+                svg {
+                    width: toRem(35);
+                    height: toRem(35);
+                }
+
+                p {
+                    @include font-settings(36, 600, 1.4);
+                    margin-bottom: toRem(-8);
+                    display: block;
+                }
+            }
+
+            &Badge {
+                padding: toRem(4) toRem(12);
+                background-color: $blue-200;
+                border-radius: toRem(50);
+
+                &Name {
+                    @include display-flex-align;
+                    gap: toRem(4);
+
+                    svg {
+                        stroke: #f18141;
+                        height: toRem(18);
+                        width: toRem(18);
+                    }
+                }
+            }
+        }
+
+        &Badges {
+            margin: auto;
+            //width: 440px !important;
+            width: 100%;
+            background: $white;
+            border-radius: toRem(8);
+        }
+    }
+
+    &Images {
+        margin: toRem(12) toRem(55);
+        @include display-flex-align;
+        gap: toRem(8);
+
+        img {
+            width: 50%;
+            height: toRem(200);
+        }
+    }
+
+    &Reactions {
+        @include display-flex-column;
+        gap: toRem(16);
+        //margin-top: toRem(22);
+        margin-left: toRem(12);
+
+        &Counts {
+            @include display-flex-space;
+            padding-right: toRem(12);
+        }
+
+        &Item {
+            @include display-flex-align;
+            @include paragraph-medium-14;
+            font-size: toRem(15);
+            gap: toRem(24);
+
+            &React {
+                @include display-flex-align;
+                gap: toRem(4);
+            }
+
+            &Reaction {
+                position: relative;
+                cursor: pointer;
+
+                &Hover {
+                    display: none;
+                    //border: 1px solid $grey-150;
+                    position: absolute;
+                    top: toRem(-45);
+                    padding: toRem(8) toRem(12);
+                    left: 0;
+                    box-shadow:
+                        rgba(14, 30, 37, 0.12) 0px 2px 4px 0px,
+                        rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+                    background: white;
+                    font-size: toRem(25);
+                    border-radius: toRem(50);
+                    z-index: 10;
+
+                    span {
+                        //transition: scale 0.2s ease-in-out;
+                        background: white;
+                        border-radius: toRem(50);
+
+                        &:hover {
+                            transition:
+                                scale,
+                                margin-top 0.2s ease-in-out;
+                            margin-top: -20px;
+                            scale: 1.6;
+                        }
+                    }
+                }
+
+                &Count {
+                    cursor: pointer;
+                }
+
+                &:hover &Hover,
+                &Hover:hover {
+                    display: flex;
+                    align-items: center;
+                    gap: toRem(4);
+                }
+            }
+
+            &Comments {
+                @include paragraph-medium-14;
+                color: $grey-900;
+            }
+
+            &Buttons {
+                @include display-flex-align;
+                gap: toRem(22);
+
+                &Comment,
+                &Share {
+                    @include display-flex-align;
+                    gap: toRem(8);
+                    cursor: pointer;
+
+                    svg {
+                        height: toRem(20);
+                        width: toRem(20);
+                    }
+                }
+
+                &Share {
+                    svg {
+                        height: toRem(24);
+                        width: toRem(24);
+                    }
+                }
+            }
+
+            &Btn {
+                svg {
+                    height: toRem(24);
+                    width: toRem(24);
+                }
+
+                span {
+                    @include display-flex-center;
+                    gap: toRem(4);
+                }
+
+                &Text {
+                    @include display-flex-align;
+                    margin-top: toRem(-1);
+                    gap: toRem(4);
+
+                    svg {
+                        height: toRem(24);
+                        width: toRem(24);
+                    }
+                }
+
+                width: toRem(160);
+            }
+
+            &Happy {
+                color: $orange-400 !important;
+
+                > span {
+                    font-size: toRem(20);
+                }
+            }
+
+            &Cheer {
+                color: $green-400 !important;
+
+                > span {
+                    font-size: toRem(20);
+                }
+
+                svg {
+                    path {
+                        stroke: $white;
+                        fill: $white;
+                    }
+                }
+            }
+
+            &Clap {
+                color: $blue-400 !important;
+
+                > span {
+                    font-size: toRem(20);
+                }
+
+                svg {
+                    path {
+                        stroke: $white;
+                        fill: $white;
+                    }
+                }
+            }
+
+            &Heart {
+                color: $red-400 !important;
+
+                > span {
+                    font-size: toRem(20);
+                }
+
+                svg {
+                    path {
+                        stroke: $white;
+                        fill: $white;
+                    }
+                }
+            }
+
+            &Pop {
+                display: flex !important;
+                @include display-flex-center;
+                gap: toRem(4);
+                padding: toRem(4);
+                border-radius: toRem(33) !important;
+
+                span {
+                    @include display-flex-center;
+                    width: toRem(32);
+                    height: toRem(32);
+                    border-radius: toRem(33);
+                }
+
+                &Item {
+                    //&:nth-child(1) {
+                    //    background: rgba(253, 54, 114, 0.3);
+                    //}
+                    //
+                    //&:nth-child(2) {
+                    //    background: $yellow-200;
+                    //}
+                    //
+                    //&:nth-child(3) {
+                    //    background: rgba(253, 54, 114, 0.3);
+                    //}
+                    //
+                    //&:nth-child(4) {
+                    //    background: $blue-200;
+                    //}
+                }
+
+                svg {
+                    cursor: pointer;
+                }
+            }
+
+            &Bottom {
+                span {
+                    margin-left: toRem(-12);
+                    @include display-flex-center;
+                    //width: toRem(24);
+                    height: toRem(24);
+                    border-radius: toRem(33);
+
+                    &:nth-child(1) {
+                        margin-left: 0;
+                    }
+                }
+            }
+
+            &Left {
+                @include display-flex-align;
+                gap: toRem(4);
+                margin-left: toRem(-8);
+
+                p {
+                    @include paragraph-medium-14;
+                    //@include font-settings(14, 500);
+                    //text-transform: uppercase;
+                    color: $grey-900;
+                    cursor: pointer;
+                }
+            }
+
+            &Time {
+                text-align: end;
+            }
+
+            &Right {
+                @include caption-bold;
+                text-align: end;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+                color: $grey-600;
+                opacity: 0.7;
+                justify-content: end;
+            }
+
+            &Comment {
+                button {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: toRem(8);
+                }
+            }
+        }
+    }
+
+    &Wrapper {
+        position: relative;
+        padding: toRem(12) toRem(55); // Ensure arrows don’t overlap
+
+        //&GridWrapper {
+        //    position: relative;
+
+        &Leftarr,
+        &Rightarr {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            border-radius: 50%;
+            padding: toRem(6);
+            cursor: pointer;
+            user-select: none;
+
+            svg {
+                height: toRem(20);
+                width: toRem(20);
+            }
+        }
+
+        &Leftarr {
+            left: toRem(8);
+        }
+
+        &Rightarr {
+            right: toRem(8);
+        }
+
+        &Grid {
+            display: flex;
+            align-items: center;
+            overflow-x: auto;
+            gap: toRem(8);
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            &Img {
+                position: relative;
+
+                img {
+                    width: toRem(325);
+                    height: toRem(250);
+                    border-radius: toRem(12);
+                    object-fit: cover;
+                }
+
+                span {
+                    @include display-flex-center;
+                    position: absolute;
+                    background: $grey-800;
+                    padding: toRem(4);
+                    top: toRem(8);
+                    right: toRem(8);
+                    cursor: pointer;
+                    border-radius: toRem(8);
+                }
+            }
+        }
+
+        //}
+
+        &Image {
+            &Img {
+                position: relative;
+                width: 100%;
+
+                img {
+                    width: 100%;
+                    height: toRem(450);
+                    border-radius: toRem(12);
+                    object-fit: cover;
+                }
+
+                span {
+                    @include display-flex-center;
+                    position: absolute;
+                    background: $grey-800;
+                    padding: toRem(4);
+                    top: toRem(8);
+                    right: toRem(8);
+                    cursor: pointer;
+                    border-radius: toRem(8);
+                }
+            }
+        }
+    }
+}

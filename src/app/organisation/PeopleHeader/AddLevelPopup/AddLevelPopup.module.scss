@@ -1,0 +1,25 @@
+@import '../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        border-bottom: 1px solid $grey-300;
+        padding-bottom: toEm(12);
+
+        span {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+    }
+
+    &Body {
+        margin-top: toEm(12);
+
+        &Two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: toEm(16);
+        }
+    }
+}

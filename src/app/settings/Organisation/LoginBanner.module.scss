@@ -1,0 +1,12 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-column;
+
+    &Button {
+        display: flex;
+        justify-content: flex-end;
+        gap: toRem(10);
+        margin-top: toRem(10);
+    }
+}

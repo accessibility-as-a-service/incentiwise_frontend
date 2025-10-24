@@ -1,0 +1,88 @@
+@import '../../../../../styles/base';
+
+.root {
+    border: 1px solid $grey-300;
+    border-radius: toEm(8);
+    //padding: toEm(16);
+    background: $white;
+    overflow: hidden;
+
+    &Header {
+        @include display-flex-space;
+        height: toRem(58);
+        background: $blue-200;
+        padding: toRem(12);
+
+        &Left,
+        &Right {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+
+        &Disabled {
+            background: $grey-200;
+        }
+    }
+
+    &Body {
+        padding: toRem(12) toRem(16);
+
+        &Top {
+            @include display-flex-space;
+            margin-bottom: toRem(16);
+            @include elipsis;
+
+            &Left {
+                h1 {
+                    @include font-settings(24, 600, 1, 0.38);
+                }
+
+                p {
+                    @include paragraph-normal-14;
+                }
+            }
+
+            &Right {
+                @include display-flex-align;
+                gap: toRem(6);
+            }
+        }
+
+        &Bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+
+            &Item {
+                &Top {
+                    @include display-flex-align;
+                    gap: toRem(4);
+
+                    svg {
+                        width: toRem(24);
+                        height: toRem(24);
+                        margin-top: toRem(-2);
+                    }
+
+                    h1 {
+                        @include paragraph-demibold-20;
+                    }
+                }
+
+                &Bottom {
+                    @include paragraph-normal-14;
+                    color: $grey-600;
+                }
+            }
+        }
+
+        &Footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            height: toRem(44);
+            padding: 0 toRem(16);
+            border-top: 1px solid $grey-300;
+        }
+    }
+}

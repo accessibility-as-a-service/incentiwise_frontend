@@ -1,0 +1,77 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-align;
+    align-items: flex-start;
+    gap: toRem(12);
+
+    &Unread {
+        background-color: $blue-100 !important;
+    }
+
+    &Body {
+        width: 100%;
+
+        &Header {
+            @include display-flex-space;
+            margin-bottom: toRem(8);
+
+            &Left {
+                @include display-flex-align;
+
+                &Dot {
+                    width: toRem(8);
+                    height: toRem(8);
+                    border-radius: 50%;
+                    background-color: $green-500;
+                    margin-right: toRem(8);
+                }
+
+                &Title {
+                    @include paragraph-semibold;
+                    margin-right: toRem(12);
+                    display: flex;
+                    align-items: center;
+                    gap: toRem(10);
+                }
+            }
+        }
+
+        &Time {
+            width: 100%;
+            @include paragraph-normal-14;
+            display: flex;
+            justify-content: end;
+            color: $grey-600;
+        }
+    }
+
+    &Description {
+        @include paragraph-normal-14;
+
+        span {
+            font-weight: 500;
+        }
+    }
+
+    &Btn {
+        margin-top: toRem(12) !important;
+    }
+
+    &Popup {
+        padding: toRem(8) toRem(3);
+
+        p {
+            padding: toRem(6) toRem(8);
+            margin: 0;
+            cursor: pointer;
+        }
+    }
+
+    &Green {
+        background: green;
+        border-radius: 50%;
+        height: toRem(8);
+        width: toRem(8);
+    }
+}

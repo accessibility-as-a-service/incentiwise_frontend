@@ -1,0 +1,59 @@
+@import '../../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        &Title {
+            @include header-text;
+        }
+
+        &Line {
+            width: calc(100% - 168px);
+            height: 1px;
+            background: $grey-300;
+        }
+    }
+
+    &Body {
+        padding: 0;
+
+        &Primary {
+            @include paragraph-medium-14;
+
+            svg {
+                margin-bottom: toRem(-2);
+            }
+        }
+
+        &Secondary {
+            @include paragraph-normal-14;
+            color: $grey-700;
+        }
+
+        &Items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        &Item,
+        &Items {
+            width: 100%;
+        }
+
+        &Item {
+            border-bottom: 1px solid $grey-300;
+            padding: toRem(12) toRem(16);
+            @include display-flex-space;
+
+            &:nth-child(1) {
+                border-right: 1px solid $grey-300;
+            }
+        }
+
+        &BorderBottom {
+            border-bottom: none;
+        }
+    }
+}

@@ -1,0 +1,15 @@
+@import '../../styles/base';
+
+.root {
+    margin-bottom: toRem(20);
+
+    h1 {
+        @include font-settings(36, 600, 1.4);
+        margin-bottom: toRem(8);
+    }
+
+    span {
+        @include paragraph-normal-14;
+        color: $grey-500;
+    }
+}

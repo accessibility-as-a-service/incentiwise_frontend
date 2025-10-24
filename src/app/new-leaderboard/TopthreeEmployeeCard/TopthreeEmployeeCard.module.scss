@@ -1,0 +1,80 @@
+@import '../../../styles/base';
+
+.root {
+    background: white;
+    border-radius: toRem(10);
+    padding: toRem(50) toRem(50);
+    box-shadow:
+        rgba(17, 17, 26, 0.05) 0px 1px 0px,
+        rgba(17, 17, 26, 0.1) 0px 0px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: toRem(16);
+
+    &Top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(35);
+
+        &Image {
+            img {
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            &Avatar {
+                font-size: toRem(36) !important;
+            }
+        }
+
+        &Details {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            gap: toRem(8);
+
+            :first-child {
+                color: #43405f;
+                font-size: 26px;
+                font-weight: 500;
+            }
+
+            :nth-child(3) {
+                font-size: toRem(16);
+                color: $grey-600;
+            }
+        }
+    }
+
+    &Bio {
+        > span {
+            font-size: 20px;
+            color: #43405f;
+            font-weight: 500;
+        }
+
+        p {
+            margin-top: toRem(12);
+        }
+    }
+
+    &Achivment {
+        > span {
+            font-size: 20px;
+            color: #43405f;
+            font-weight: 500;
+        }
+
+        &Badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: toRem(12);
+
+            > div {
+                padding: toRem(10) !important;
+            }
+        }
+    }
+}

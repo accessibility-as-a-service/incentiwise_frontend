@@ -1,0 +1,330 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(12);
+    overflow: hidden;
+    height: toRem(700);
+
+    &Body {
+        height: 100%;
+        overflow: scroll;
+        scrollbar-width: none;
+
+        &AccessList {
+            display: flex;
+            justify-content: center;
+            //align-items: center;
+            gap: toRem(10);
+
+            > div {
+                width: 100%;
+                padding: 0 toRem(4);
+            }
+        }
+    }
+
+    &TopRow {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        //justify-content: center;
+        gap: toRem(10);
+
+        &Photo {
+            height: toRem(135) !important;
+        }
+
+        &InputBox {
+            width: 100%;
+            //border: 1px solid red;
+
+            &Limit {
+                display: grid;
+                grid-template-columns: 46px 25px 1fr;
+                gap: 10px;
+                align-items: center;
+                border: 1px solid $grey-300;
+                border-radius: toRem(6);
+                overflow: hidden;
+
+                > input[type='number']::-webkit-inner-spin-button,
+                input[type='number']::-webkit-outer-spin-button {
+                    -webkit-appearance: none;
+                    margin: 0;
+                }
+
+                > input,
+                select {
+                    border: none;
+                    outline: none;
+                    width: 100%;
+
+                    &:focus,
+                    &:active,
+                    &:focus-visible {
+                        border: none !important;
+                        outline: none !important;
+                        box-shadow: none !important;
+                    }
+                }
+            }
+
+            &TextInput {
+                width: 1fr;
+            }
+        }
+    }
+
+    &Images {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: toRem(20);
+        padding: toRem(16);
+        justify-content: center;
+
+        button {
+            padding: toRem(8);
+        }
+
+        &Selected {
+            background: $blue-100;
+        }
+    }
+
+    &Two {
+        display: grid;
+        align-items: center;
+        width: 100%;
+
+        &Row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+
+            &Last {
+                grid-column: span 2;
+            }
+        }
+    }
+
+    &Top {
+        border-radius: toRem(8);
+        border: 1px solid $grey-300;
+        overflow: hidden;
+
+        &Header {
+            border-bottom: 1px solid $grey-300 !important;
+
+            &Btn {
+                padding: toRem(14) toRem(16);
+
+                &Active {
+                    border-bottom: 1px solid $blue-500 !important;
+                }
+            }
+        }
+
+        &File {
+            border-radius: 0 0 toRem(8) toRem(8) !important;
+            border: none !important;
+        }
+
+        &Templates {
+            @include display-flex-center;
+            height: toRem(144);
+            position: relative;
+            overflow: hidden;
+
+            &Curve {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100% !important;
+            }
+
+            &Themes {
+                @include display-flex-center;
+                gap: toRem(8);
+                margin-top: toRem(50);
+                position: relative;
+                z-index: 2;
+                background: white;
+                width: 100%;
+                height: toRem(48);
+
+                button {
+                    @include display-flex-center;
+                    width: toRem(32);
+                    height: toRem(32);
+                    border-radius: toRem(4);
+                }
+            }
+        }
+    }
+
+    &First {
+    }
+
+    &Third {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: toRem(16);
+    }
+
+    &InputBox {
+        @include display-flex-column;
+        gap: toRem(8);
+        margin-top: toRem(10);
+
+        label {
+            @include paragraph-medium-14;
+        }
+    }
+
+    &Depas {
+        @include card;
+        margin: toRem(10) 0 !important;
+        padding: 0 !important;
+        height: 350px;
+        overflow: auto !important;
+        width: 100%;
+        position: relative;
+        backdrop-filter: blur(50px);
+
+        &Loading {
+            @include absolute-center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        &Checkbox {
+            padding: toRem(10) toRem(35);
+            user-select: none;
+            border-bottom: 1px solid $grey-300;
+        }
+
+        &Acco {
+            padding-right: toRem(8) !important;
+            margin-right: toRem(-8) !important;
+            width: 100%;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: none !important;
+
+            div[class='css-1kmbcan'] {
+                padding: 0;
+                border-radius: 0;
+            }
+
+            &ItemHeading {
+                border: none !important;
+
+                button {
+                    flex-direction: row;
+                    padding: toEm(15) 0;
+                    gap: toEm(12);
+                    border-bottom: 1px solid $grey-300;
+                    background: $grey-100;
+                }
+
+                &Right {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    align-items: center;
+                    width: 100%;
+                    border: none !important;
+
+                    &Teams {
+                        border: none !important;
+                        display: grid;
+                        grid-template-columns: 1fr;
+                        align-items: center;
+                        width: 100%;
+                        padding: toRem(0) toRem(30);
+                    }
+
+                    span {
+                        &:nth-child(3) {
+                            @include display-flex-align;
+                            gap: toEm(6);
+                        }
+
+                        &:nth-child(5) {
+                            @include display-flex-center;
+                        }
+                    }
+                }
+            }
+
+            &ItemBody {
+                padding: 0;
+                overflow: hidden;
+                border-radius: 0;
+                border: none;
+
+                &More {
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+                    border-bottom: 1px solid $grey-200;
+                    cursor: pointer;
+                    color: $blue-500;
+                    font-weight: 600;
+                }
+
+                &Items {
+                }
+
+                &Item {
+                    align-items: center;
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    border-bottom: 1px solid $grey-200;
+                    padding: toRem(14) toRem(100);
+
+                    &Element {
+                        &:nth-child(1) {
+                            @include display-flex-align;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                                &:first-child {
+                                    @include paragraph-medium-14;
+                                    color: $grey-900;
+                                }
+
+                                &:last-child {
+                                    @include paragraph-normal-14;
+                                    color: $grey-600;
+                                }
+                            }
+                        }
+
+                        &:nth-child(3) {
+                            width: auto;
+                        }
+
+                        &:nth-child(4) {
+                            @include display-flex-align;
+                            gap: toEm(6);
+                        }
+                    }
+                }
+            }
+
+            &Employee {
+                padding: 0.875rem 2.25rem;
+                border-bottom: 1px solid $grey-300;
+            }
+        }
+    }
+
+    &SearchBar {
+        z-index: 100;
+    }
+}

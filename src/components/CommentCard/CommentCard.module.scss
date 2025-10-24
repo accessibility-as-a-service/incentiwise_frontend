@@ -1,0 +1,115 @@
+@import '../../styles/base';
+
+.root {
+    &Comments {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(16);
+        padding: toRem(12);
+        max-height: toRem(700);
+        //overflow: auto;
+        overflow-y: auto;
+
+        &Input {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: toRem(12);
+
+            input {
+                border-radius: toRem(50);
+            }
+
+            :active,
+            :focus {
+                outline: none;
+                box-shadow: none;
+            }
+
+            &Send {
+                display: flex;
+                align-items: center;
+                cursor: pointer;
+
+                svg {
+                    height: toRem(30);
+                    width: toRem(30);
+                }
+            }
+        }
+
+        &Users {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(12);
+
+            &Name {
+                @include display-flex-space;
+
+                &Icon {
+                    @include display-flex-align;
+                    gap: toRem(4);
+
+                    > span {
+                        @include paragraph-normal-14;
+                        color: $grey-500;
+                    }
+
+                    :nth-child(2) {
+                        @include display-flex-align;
+                        cursor: pointer;
+                    }
+
+                    &Popup {
+                        padding: toRem(8) toRem(3);
+
+                        p {
+                            padding: toRem(6) toRem(8);
+                            margin: 0;
+                            cursor: pointer;
+                        }
+                    }
+                }
+            }
+
+            &Message {
+                @include elipsis;
+                margin-left: toRem(40);
+                width: 80%;
+
+                span {
+                    @include paragraph-normal-14;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    word-break: break-word;
+                    white-space: normal;
+                    max-height: calc(1.6em * 3);
+                    line-height: 1.6;
+                }
+            }
+
+            &Buttons {
+                @include display-flex-align;
+                gap: toRem(16);
+                margin-left: toRem(40);
+
+                > span {
+                    @include paragraph-medium-14;
+                    cursor: pointer;
+                    color: $grey-500;
+                }
+            }
+
+            &Reply {
+                padding-left: toRem(40);
+            }
+        }
+
+        &Loading {
+            @include loading;
+        }
+    }
+}

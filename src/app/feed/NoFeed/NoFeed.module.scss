@@ -1,0 +1,33 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-center;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100dvh - 388px) !important;
+
+    &Top {
+        @include display-flex-center;
+
+        width: toRem(80);
+        height: toRem(80);
+        background: $blue-100;
+        border-radius: toRem(100);
+        margin-bottom: toRem(16);
+
+        svg {
+            width: toRem(53);
+            height: toRem(53);
+        }
+    }
+
+    p,
+    span {
+        @include paragraph-normal-14;
+    }
+
+    span {
+        margin-top: toRem(4);
+        color: $grey-500;
+    }
+}

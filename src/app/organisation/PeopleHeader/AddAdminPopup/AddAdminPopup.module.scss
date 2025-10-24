@@ -1,0 +1,142 @@
+@import '../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        border-bottom: 1px solid $grey-300;
+        padding-bottom: toEm(12);
+
+        span {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+    }
+
+    &Two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: toRem(12);
+        align-items: center;
+
+        &Input {
+            width: 100%;
+            height: 40px;
+            border: 1px solid $grey-300;
+            border-radius: 4px;
+            padding: 0 toRem(12);
+        }
+    }
+
+    &ChekboxGrid {
+        &Checkbox {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: toRem(12);
+        }
+    }
+
+    &Body {
+        margin-top: toEm(12);
+        display: flex;
+        flex-direction: column;
+        gap: toRem(20);
+    }
+
+    &Depas {
+        padding: 0 !important;
+        max-height: toRem(250) !important;
+        overflow: auto !important;
+
+        &Acco {
+            padding-right: toRem(8) !important;
+            margin-right: toRem(-8) !important;
+            width: 100%;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: none !important;
+
+            div[class='css-1kmbcan'] {
+                padding: 0;
+                border-radius: 0;
+            }
+
+            &ItemHeading {
+                border: none !important;
+
+                button {
+                    flex-direction: row;
+                    padding: toEm(15) 0;
+                    gap: toEm(12);
+                    border-bottom: 1px solid $grey-300;
+                    background: $grey-100;
+                }
+
+                &Right {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    align-items: center;
+                    width: 100%;
+
+                    span {
+                        &:nth-child(3) {
+                            @include display-flex-align;
+                            gap: toEm(6);
+                        }
+
+                        &:nth-child(5) {
+                            @include display-flex-center;
+                        }
+                    }
+                }
+            }
+
+            &ItemBody {
+                padding: 0;
+                overflow: hidden;
+                border-radius: 0;
+                border: none;
+
+                &Items {
+                }
+
+                &Item {
+                    align-items: center;
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    border-bottom: 1px solid $grey-200;
+                    padding: toRem(14) toRem(60);
+
+                    &Element {
+                        &:nth-child(1) {
+                            @include display-flex-align;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                                &:first-child {
+                                    @include paragraph-medium-14;
+                                    color: $grey-900;
+                                }
+
+                                &:last-child {
+                                    @include paragraph-normal-14;
+                                    color: $grey-600;
+                                }
+                            }
+                        }
+
+                        &:nth-child(3) {
+                            width: auto;
+                        }
+
+                        &:nth-child(4) {
+                            @include display-flex-align;
+                            gap: toEm(6);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

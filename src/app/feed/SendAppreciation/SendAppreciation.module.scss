@@ -1,0 +1,237 @@
+@import '../../../styles/base';
+
+.root {
+    overflow: visible !important;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: toRem(10);
+    position: relative;
+
+    &Curve {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: toRem(162);
+        width: toRem(780) !important;
+    }
+
+    input,
+    select {
+        border: none;
+        outline: none;
+        background: transparent;
+
+        &:focus,
+        &:active,
+        &:focus-visible {
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    }
+
+    &User {
+        @include paragraph-normal-14;
+        display: flex;
+        gap: toRem(10);
+        align-items: center;
+        padding: toRem(8);
+        width: fit-content;
+    }
+
+    &Type {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &Radio {
+            display: flex;
+            gap: toRem(10);
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
+    &Header {
+        @include display-flex-space;
+
+        &Title {
+            @include header-text;
+        }
+
+        small {
+            @include caption-normal;
+            opacity: 0.7;
+        }
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: toRem(40) 1fr;
+        gap: toRem(12);
+        position: relative;
+        height: 40px;
+        width: 100%;
+
+        &Pointsinput {
+            grid-template-columns: auto toRem(80) 1fr !important;
+        }
+
+        &At {
+            @include display-flex-center;
+            background: $blue-200;
+            border-radius: toRem(33);
+        }
+
+        &Inputtag {
+            display: grid;
+            grid-template-columns: auto toRem(120) 1fr;
+            gap: toRem(12);
+
+            input[type='number']::-webkit-inner-spin-button,
+            input[type='number']::-webkit-outer-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            &Input {
+                box-shadow: none !important;
+                position: static !important;
+                @include elipsis;
+                margin: 0 !important;
+
+                input {
+                    box-shadow: none !important;
+                    margin: 0 !important;
+                }
+
+                &:focus,
+                &:active,
+                &:focus-visible {
+                    border: none !important;
+                    outline: none !important;
+                    box-shadow: none !important;
+                }
+            }
+        }
+
+        input {
+            border: none;
+            margin-top: toRem(10);
+            display: flex;
+            justify-content: center;
+
+            &::placeholder {
+                @include paragraph-normal-14;
+                letter-spacing: -0.154px;
+                color: $grey-500;
+            }
+        }
+
+        &Options {
+            position: absolute;
+            top: 100%;
+            left: toRem(40);
+            background: $white;
+            z-index: 2;
+            padding: toRem(6);
+        }
+
+        &Option {
+            @include display-flex-align;
+            gap: toRem(12);
+            padding: toRem(12) toRem(16);
+            cursor: pointer;
+
+            &:hover {
+                background: $grey-100;
+            }
+
+            &Right {
+                @include display-flex-column;
+
+                &Name {
+                    @include paragraph-normal-14;
+                }
+
+                &Email {
+                    @include caption-normal;
+                    color: $grey-500;
+                }
+            }
+        }
+    }
+
+    &Orgvalue {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        position: relative;
+
+        &Multi {
+            display: flex;
+            justify-content: start;
+            gap: toRem(12);
+            align-items: flex-end;
+        }
+
+        &Value {
+            display: grid;
+            grid-template-columns: toRem(150) 1fr;
+            //justify-content: start;
+            gap: toRem(12);
+            align-items: flex-end;
+        }
+
+        &Org {
+            @include elipsis;
+            //
+            //    height: 36px !important;
+            //
+            //    > div {
+            //        max-height: 36px !important;
+            //
+            //        > span {
+            //
+            //            height: 36px !important;
+            //        }
+            //
+            //        border: 1px solid red;
+            //
+            //    }
+        }
+
+        &Input {
+            width: toRem(250) !important;
+            height: 36px;
+
+            > div > button {
+                min-height: 36px;
+                height: 36px;
+            }
+        }
+
+        &Theme {
+            @include display-flex-center;
+            gap: toRem(8);
+
+            button {
+                @include display-flex-center;
+                width: toRem(36);
+                height: toRem(36);
+                border-radius: toRem(4);
+            }
+        }
+
+        &Badges {
+            @include elipsis;
+            max-height: 36px !important;
+            height: 36px !important;
+        }
+    }
+
+    &Close {
+        @include display-flex-align;
+    }
+}

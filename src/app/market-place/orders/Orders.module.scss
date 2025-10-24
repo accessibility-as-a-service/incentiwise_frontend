@@ -1,0 +1,68 @@
+@import '../../../styles/base';
+
+.root {
+    @include container-padding(16);
+
+    &Heading {
+        margin-bottom: toRem(50);
+        display: grid;
+        grid-template-columns: 1fr toRem(250);
+        gap: toRem(12);
+
+        //input, select {
+        //    border-radius: toRem(50);
+        //}
+    }
+
+    &Body {
+        @include paragraph-normal-14;
+        display: flex;
+        flex-direction: column;
+        gap: toRem(8);
+
+        &Card {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr toRem(100) 1fr;
+            padding: toRem(20) toRem(52) !important;
+            cursor: pointer;
+
+            &:hover {
+                box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            }
+
+            &Name {
+                font-weight: 500;
+            }
+
+            &Status {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(8);
+            }
+        }
+
+        &Empty {
+            padding: toRem(40);
+            display: flex;
+            flex-direction: column;
+            gap: toRem(16);
+            align-items: center;
+
+            svg {
+                height: toRem(100);
+                width: toRem(100);
+            }
+
+            div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: toRem(4);
+            }
+
+            span {
+                @include paragraph-medium-14;
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-space;
+    position: sticky;
+    top: -0.0625rem;
+    background: #f7f9fa;
+    z-index: 2;
+    padding: 0 toRem(12);
+    height: toRem(56);
+    border: 1px solid $grey-300;
+    border-radius: toRem(12);
+    gap: toRem(16);
+
+    &Btn {
+        span {
+            @include display-flex-center;
+        }
+    }
+
+    & > div {
+        height: toRem(56);
+    }
+
+    &Secondary {
+        @include display-flex-space;
+
+        &Left {
+            @include display-flex-align;
+            justify-content: flex-start;
+            gap: toRem(8);
+        }
+
+        &Right {
+            @include display-flex-align;
+            justify-content: flex-end;
+            gap: toRem(8);
+        }
+
+        &Title {
+            @include paragraph-semibold;
+        }
+    }
+}

@@ -1,0 +1,177 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(12);
+
+    &FlexSpace {
+        @include display-flex-space;
+    }
+
+    &Badge {
+        width: fit-content;
+
+        span {
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            letter-spacing: 1.6px !important;
+            text-transform: uppercase !important;
+        }
+    }
+
+    &Budget {
+        @include display-flex-column;
+        gap: toRem(8);
+
+        &Body {
+            @include display-flex-column;
+            gap: toRem(12);
+
+            &Points {
+                display: flex;
+                align-items: flex-end;
+
+                svg {
+                    width: toRem(32);
+                    height: toRem(32);
+                }
+
+                span {
+                    @include heading;
+                    margin: 0 toRem(4) toRem(-6) toRem(8);
+                }
+
+                small {
+                    @include paragraph-normal-14;
+                    color: $grey-600;
+                }
+
+                &Right {
+                    span {
+                        @include paragraph-semibold;
+                        margin-left: toRem(4);
+                    }
+
+                    small {
+                        @include paragraph-normal-14;
+                        color: $grey-600;
+                    }
+                }
+            }
+
+            &Item {
+                @include display-flex-space;
+            }
+
+            &Footer {
+                &Left {
+                    @include display-flex-align;
+                    gap: toRem(8);
+
+                    small {
+                        color: $grey-600;
+                        @include paragraph-normal-14;
+                    }
+                }
+
+                &Right {
+                    @include paragraph-normal-14;
+                }
+            }
+        }
+    }
+
+    &YourPoint {
+        @include display-flex-space;
+        padding-top: toRem(12);
+        border-top: 1px solid $grey-300;
+
+        & > div {
+            @include display-flex-align;
+            gap: toRem(4);
+
+            span {
+                @include paragraph-medium-14;
+            }
+
+            small {
+                @include paragraph-normal-14;
+                color: $grey-600;
+            }
+        }
+    }
+
+    &Section {
+        display: grid;
+        gap: toRem(12);
+
+        &Card {
+            padding: toRem(12);
+        }
+
+        &Header {
+            @include display-flex-space;
+
+            &Title {
+                @include caption-bold;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+                color: $grey-900;
+            }
+
+            &Right {
+                @include display-flex-align;
+                gap: toRem(8);
+            }
+        }
+
+        &:nth-child(1) {
+            grid-template-columns: 1fr 0.7fr;
+        }
+
+        &:nth-child(2) {
+            grid-template-columns: 0.7fr 1fr;
+        }
+    }
+
+    &MedalBody {
+        @include display-flex-align;
+        @include scroll-gap-bottom;
+
+        gap: toRem(16);
+        overflow: auto;
+
+        &Medal {
+            min-width: toRem(88);
+            @include display-flex-column;
+            align-items: center;
+
+            &Img {
+                position: relative;
+                margin-bottom: toRem(8);
+
+                &Count {
+                    @include caption-medium;
+                    position: absolute;
+                    bottom: 0;
+                    right: 0;
+                    border-radius: 41px;
+                    background: $grey-900;
+                    display: inline-flex;
+                    width: toRem(24);
+                    height: toRem(24);
+                    justify-content: center;
+                    align-items: center;
+                    color: $white;
+                }
+            }
+
+            &Name {
+                @include caption-normal;
+                text-align: center;
+                line-height: 16px;
+                margin-bottom: toRem(4);
+            }
+        }
+    }
+}

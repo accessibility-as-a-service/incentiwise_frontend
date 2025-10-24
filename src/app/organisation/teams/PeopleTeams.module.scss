@@ -1,0 +1,181 @@
+@import '../../../styles/base';
+
+.root {
+    padding-right: toRem(8) !important;
+    margin-right: toRem(-8) !important;
+    height: calc(100% - 24px);
+    overflow: auto;
+
+    div[class='css-1kmbcan'] {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    &ItemHeading {
+        border: none !important;
+        padding-bottom: toEm(12) !important;
+
+        button {
+            flex-direction: row;
+            border: 1px solid $grey-300;
+            padding: toEm(15);
+            border-radius: toEm(12) !important;
+            gap: toEm(12);
+            align-items: flex-start;
+
+            svg {
+                margin-top: toRem(4);
+            }
+        }
+
+        &Right {
+            width: 100%;
+
+            &Top {
+                display: grid;
+                grid-template-columns: 2fr 2fr 2fr 1fr 40px;
+                align-items: center;
+                border-bottom: 1px solid $grey-300;
+                padding-bottom: toRem(9);
+            }
+
+            span {
+                @include paragraph-normal-14;
+
+                &:first-child {
+                    @include paragraph-semibold;
+                }
+
+                &:nth-child(4) {
+                    @include display-flex-align;
+                    gap: toEm(6);
+
+                    svg {
+                        margin-top: toRem(0);
+                    }
+                }
+
+                &:nth-child(5) {
+                    @include display-flex-center;
+                }
+            }
+        }
+    }
+
+    &ItemBody {
+        padding: 0;
+        overflow: hidden;
+
+        &Header {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr 0.7fr 0.5fr 0.2fr;
+            background: $grey-100;
+            padding: toEm(12);
+            border-bottom: 1px solid $grey-300;
+            height: toRem(48);
+            gap: toRem(16);
+
+            span {
+                @include paragraph-normal-14;
+            }
+        }
+
+        &Items {
+            overflow-y: auto;
+            height: calc(100% - toRem(48));
+        }
+
+        &Item {
+            @include elipsis;
+            height: toRem(64);
+            align-items: center;
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr 0.7fr 0.5fr 0.2fr;
+            border-bottom: 1px solid $grey-300;
+            padding: toEm(16);
+            gap: toRem(16);
+
+            &:last-child {
+                border: none;
+            }
+
+            &Element {
+                @include elipsis;
+
+                &Btn {
+                    @include display-flex-center;
+                    cursor: pointer;
+                    padding: 0 toRem(4);
+                }
+
+                &Pop {
+                    @include display-flex-column;
+                    padding: toRem(8) toRem(3);
+
+                    p {
+                        @include paragraph-normal-14;
+                        padding: toRem(6) toRem(8);
+                        cursor: pointer;
+                        font-family: sans-serif;
+                    }
+                }
+
+                &:nth-child(1) {
+                    @include elipsis;
+
+                    @include display-flex-align;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    span {
+                        &:first-child {
+                            @include paragraph-medium-14;
+                        }
+
+                        &:last-child {
+                            //@include paragraph-normal-14;
+                            //color: $grey-600;
+                        }
+                    }
+                }
+
+                &:nth-child(3) {
+                    width: auto;
+                }
+
+                &:nth-child(4) {
+                    @include display-flex-align;
+                    gap: toEm(6);
+
+                    svg {
+                        width: toRem(24);
+                        height: toRem(24);
+                    }
+                }
+            }
+        }
+
+        &More {
+            text-align: end;
+            padding: toRem(12);
+
+            button {
+                padding: 0;
+                border: none;
+                color: $blue-500;
+                border-radius: 0 !important;
+                height: auto;
+                box-shadow: none;
+                min-height: 20px;
+            }
+
+            :hover {
+                color: $blue-500;
+            }
+        }
+    }
+
+    &Loading {
+        @include loading;
+    }
+}

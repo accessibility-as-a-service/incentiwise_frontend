@@ -1,0 +1,79 @@
+@import '../../styles/base';
+
+.root {
+    z-index: 100;
+
+    input {
+        width: 100%;
+        //margin-top: 10px;
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: toRem(40) 1fr auto;
+        gap: toRem(12);
+        position: absolute;
+
+        &At {
+            @include display-flex-center;
+
+            background: $blue-200;
+            border-radius: toRem(33);
+        }
+
+        input {
+            border: none;
+
+            &::placeholder {
+                @include paragraph-normal-14;
+                letter-spacing: -0.154px;
+                color: $grey-500;
+            }
+        }
+
+        &Options {
+            @include card;
+            max-height: toRem(340);
+            overflow: scroll;
+            position: absolute;
+            left: toRem(40);
+            background: $white;
+            z-index: 2;
+            padding: toRem(6);
+        }
+
+        &Option {
+            @include display-flex-align;
+            border-bottom: 1px solid $grey-300;
+            gap: toRem(12);
+            padding: toRem(12) toRem(16);
+            cursor: pointer;
+            width: 100%;
+
+            &Selected {
+                background: $blue-100;
+            }
+
+            &:hover {
+                background: $grey-100;
+            }
+
+            &Right {
+                @include display-flex-column;
+
+                &Name {
+                    @include paragraph-normal-14;
+                }
+
+                &Email {
+                    @include caption-normal;
+                    color: $grey-500;
+                }
+            }
+        }
+
+        &Option:last-child {
+            border-bottom: none;
+        }
+    }
+}

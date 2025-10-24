@@ -1,0 +1,55 @@
+@import '../../../styles/base';
+
+.root {
+    @include card;
+    @include display-flex-space;
+    align-items: center;
+    gap: toRem(8);
+    min-width: toRem(250);
+
+    &First {
+        animation: pulse 2s ease-in-out infinite;
+        border: 2px solid #ffe082;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+    }
+
+    @keyframes pulse {
+        0% {
+            background-color: #fff8e1;
+        }
+        50% {
+            background-color: #ffe082;
+        }
+        100% {
+            background-color: #fff8e1;
+        }
+    }
+
+    &Receiver,
+    &Sender {
+        img {
+            border-radius: toRem(10);
+            object-fit: cover;
+        }
+
+        div {
+            height: toRem(50);
+            width: toRem(50);
+        }
+
+        &Avatar {
+            font-size: toRem(18);
+        }
+    }
+}
+
+.modal {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.image {
+    object-fit: cover;
+    border-radius: toRem(12);
+}

@@ -1,0 +1,54 @@
+@import '../../../../styles/base';
+
+.root {
+    display: grid;
+    grid-template-columns: toRem(280) 76%;
+    gap: toRem(12);
+    height: fit-content;
+    overflow-y: auto;
+    max-width: 100%;
+    overflow-x: hidden;
+
+    &PageHeader {
+        grid-column: 1/3;
+    }
+
+    &Header {
+        @include display-flex-space;
+
+        padding: 0 toRem(12);
+        height: toRem(56);
+        border: 1px solid $grey-300;
+        border-radius: toRem(12);
+        gap: toRem(16);
+        grid-column: 1/3;
+
+        &Btn {
+            span {
+                @include display-flex-center;
+            }
+        }
+
+        & > div {
+            height: toRem(56);
+        }
+
+        @include display-flex-space;
+
+        &Left {
+            @include display-flex-align;
+            justify-content: flex-start;
+            gap: toRem(8);
+        }
+
+        &Right {
+            @include display-flex-align;
+            justify-content: flex-end;
+            gap: toRem(8);
+        }
+
+        &Title {
+            @include paragraph-semibold;
+        }
+    }
+}

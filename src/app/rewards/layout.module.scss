@@ -1,0 +1,69 @@
+@import '../../styles/base';
+
+.root {
+    @include container-padding;
+
+    height: 100%;
+    overflow: scroll;
+
+    &Modal {
+        div[class='css-4ixn9s'] {
+            padding: 0;
+        }
+    }
+
+    &Header {
+        @include display-flex-space;
+
+        padding: 0 toRem(12);
+        height: toRem(56);
+        border: 1px solid $grey-300;
+        border-radius: toRem(12);
+        gap: toRem(16);
+        position: sticky;
+        top: toRem(-1);
+        background: $grey-100;
+        z-index: 2;
+
+        &Btn {
+            span {
+                @include display-flex-center;
+            }
+        }
+
+        & > div {
+            height: toRem(56);
+        }
+
+        &Secondary {
+            @include display-flex-space;
+
+            &Left {
+                @include display-flex-align;
+                justify-content: flex-start;
+                gap: toRem(8);
+            }
+
+            &Right {
+                @include display-flex-align;
+                justify-content: flex-end;
+                gap: toRem(8);
+            }
+
+            &Title {
+                @include paragraph-semibold;
+            }
+        }
+    }
+
+    &Body {
+        padding: toEm(16) 0;
+        background: #f2f2f2;
+        //height: calc(100% - 57px - 80px - 16px);
+        //overflow: auto;
+
+        &Large {
+            height: calc(100% - 57px);
+        }
+    }
+}

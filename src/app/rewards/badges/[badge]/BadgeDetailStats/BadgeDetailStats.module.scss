@@ -1,0 +1,53 @@
+@import '../../../../../styles/base';
+
+.root {
+    padding: toRem(12);
+    height: fit-content;
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        &Title {
+            @include header-text;
+        }
+    }
+
+    &Content {
+        @include display-flex-align;
+    }
+
+    &Card {
+        padding: toRem(8);
+        @include display-flex-align;
+        width: 50%;
+
+        img {
+            width: toRem(32);
+            height: toRem(32);
+        }
+
+        svg {
+            width: toRem(32);
+            height: toRem(32);
+        }
+
+        &Number {
+            @include heading;
+            margin: 0 toRem(16) 0 toRem(4);
+        }
+
+        &Text {
+            @include paragraph-normal-14;
+        }
+
+        &Right {
+        }
+
+        small {
+            @include caption-normal;
+            color: $grey-500;
+            margin-left: toRem(4);
+        }
+    }
+}

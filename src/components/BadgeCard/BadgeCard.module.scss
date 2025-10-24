@@ -1,0 +1,35 @@
+@import '../../styles/base';
+
+.root {
+    @include display-flex-align;
+    width: 400px;
+    gap: toRem(8);
+    color: $grey-500;
+
+    &Selected {
+        background: $blue-100;
+        color: $grey-900;
+    }
+
+    &Right {
+        @include display-flex-column;
+
+        &Title {
+            @include paragraph-medium-14;
+        }
+
+        &Points {
+            @include display-flex-align;
+            gap: toRem(2);
+
+            svg {
+                width: toRem(12);
+                height: toRem(12);
+            }
+
+            span {
+                @include caption-normal;
+            }
+        }
+    }
+}

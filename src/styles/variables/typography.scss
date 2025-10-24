@@ -1,0 +1,120 @@
+$font-family: var(--font-family);
+
+$base-font-size-numeric: 16;
+$base-font-size: #{$base-font-size-numeric}px;
+$base-line-height: 1.2;
+
+@function toRem($value) {
+    $remValue: calc($value / $base-font-size-numeric) + rem;
+    @return $remValue;
+}
+
+@function toEm($value, $context: $base-font-size-numeric) {
+    $emValue: calc($value / $context) + em;
+    @return $emValue;
+}
+
+@mixin font-settings($size, $weight, $line-height: null, $space: null) {
+    font-size: toRem($size);
+    font-weight: $weight;
+    @if $line-height != null {
+        line-height: $line-height;
+    }
+    @if $space != null {
+        letter-spacing: toRem($space);
+    }
+}
+
+// Display styles
+@mixin display-huge {
+    @include font-settings(64, 700, 1.2);
+}
+
+@mixin display-large {
+    @include font-settings(48, 600, 1.3);
+}
+
+@mixin display-default {
+    @include font-settings(36, 500, 1.4);
+}
+
+// Heading styles
+@mixin heading {
+    @include font-settings(28, 600, 1.3);
+}
+
+@mixin subheading {
+    @include font-settings(24, 500, 1.4);
+}
+
+// Section heading
+@mixin section-heading {
+    @include font-settings(18, 700, 1.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@mixin section-heading-semibold {
+    @include font-settings(18, 600, 1.5);
+    text-transform: uppercase;
+}
+
+// Paragraph styles
+@mixin paragraph-normal {
+    @include font-settings(16, 400, 1.5);
+}
+
+@mixin paragraph-medium {
+    @include font-settings(16, 500, 1.5);
+}
+
+@mixin paragraph-semibold {
+    @include font-settings(16, 600, 1.5);
+}
+
+// Paragraph styles
+@mixin paragraph-normal-14 {
+    @include font-settings(14, 400, 1.5);
+}
+
+@mixin paragraph-medium-14 {
+    @include font-settings(14, 500, 1.5);
+}
+
+@mixin paragraph-demibold-14 {
+    @include font-settings(14, 600, 1.5);
+}
+
+@mixin paragraph-normal-20 {
+    @include font-settings(20, 400, 1.5);
+}
+
+@mixin paragraph-medium-20 {
+    @include font-settings(20, 500, 1.5);
+}
+
+@mixin paragraph-demibold-20 {
+    @include font-settings(20, 600, 1.5);
+}
+
+// Caption styles
+@mixin caption-normal {
+    @include font-settings(12, 400, 1.6);
+}
+
+@mixin caption-medium {
+    @include font-settings(12, 500, 1.6);
+}
+
+@mixin caption-bold {
+    @include font-settings(12, 600, 1.6);
+}
+
+@mixin header-text {
+    color: $grey-900;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px; /* 150% */
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}

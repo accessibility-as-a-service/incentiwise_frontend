@@ -1,0 +1,27 @@
+@import '../../../styles/base';
+
+.root {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 40px;
+    align-items: center;
+    padding-top: toRem(9);
+
+    &Depa {
+        grid-template-columns: 2fr 2fr 2fr 1fr 40px;
+    }
+
+    &Item {
+        &Left {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+
+        span {
+            @include paragraph-normal-14;
+        }
+
+        h4 {
+            @include paragraph-semibold;
+        }
+    }
+}

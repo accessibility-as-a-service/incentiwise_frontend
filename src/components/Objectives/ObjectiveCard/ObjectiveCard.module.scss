@@ -1,0 +1,114 @@
+@import '../../../styles/base';
+
+.root {
+    background: $grey-300;
+    border-radius: toEm(12);
+
+    &Header {
+        @include display-flex-space;
+        padding: toEm(8) toEm(12);
+
+        span {
+            @include caption-bold;
+            opacity: 0.7;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+    }
+
+    &Body {
+        @include display-flex-column;
+        gap: toEm(8);
+        background: $white;
+
+        h3 {
+            @include paragraph-semibold;
+            color: $black;
+        }
+
+        &Top {
+            @include display-flex-space;
+        }
+
+        &Tags {
+            @include display-flex-align;
+            gap: toEm(8);
+        }
+
+        &Progress {
+            -webkit-appearance: none;
+            width: 100%;
+            height: toRem(8);
+            background: $grey-200;
+            outline: none;
+            -webkit-transition: 0.2s;
+            transition: opacity 0.2s;
+            border-radius: 5px;
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+            }
+
+            &::-webkit-slider-runnable-track {
+                background: red;
+                border-radius: 5px;
+            }
+
+            &:hover {
+                background: $grey-200;
+            }
+
+            &:focus {
+                background: $grey-200;
+            }
+        }
+
+        &Completion {
+            @include caption-bold;
+            text-transform: uppercase;
+            color: rgba($black, 0.7);
+            letter-spacing: 1.6px;
+        }
+
+        &Completed {
+            @include display-flex-center;
+            @include caption-bold;
+
+            gap: toEm(10);
+            height: toRem(35);
+            border-radius: toEm(4);
+            background: $green-100;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: $green-500;
+        }
+
+        &Avatars {
+            justify-content: flex-end;
+
+            & > div {
+                &:first-child {
+                    z-index: 0 !important;
+                }
+
+                &:nth-child(2) {
+                    margin-left: -15%;
+                }
+            }
+
+            & > button {
+                @include display-flex-center;
+                @include caption-bold;
+
+                z-index: 2;
+                margin-left: -15% !important;
+                color: $black;
+                background: $grey-300;
+            }
+        }
+
+        &Divider {
+        }
+    }
+}

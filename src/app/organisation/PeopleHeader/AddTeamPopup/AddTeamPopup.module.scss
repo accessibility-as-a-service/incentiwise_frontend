@@ -1,0 +1,62 @@
+@import '../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        border-bottom: 1px solid $grey-300;
+        padding-bottom: toEm(12);
+
+        span {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+    }
+
+    &Body {
+        margin-top: toEm(12);
+
+        &Employees {
+            padding: 0;
+            margin-top: toEm(8);
+            margin-bottom: toEm(16);
+            height: toEm(250);
+            overflow-y: auto !important;
+
+            &Employee {
+                display: grid;
+                grid-template-columns: toRem(17) 1fr toRem(180);
+                align-items: center;
+                gap: toEm(16);
+                height: toRem(68);
+                padding: 0 toRem(12);
+                border-bottom: 1px solid $grey-300;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                &Selected {
+                    background-color: $blue-100;
+                }
+            }
+
+            &Item {
+                &:nth-child(2) {
+                    @include display-flex-column;
+
+                    span {
+                        @include paragraph-normal-14;
+
+                        &:nth-child(1) {
+                            color: $grey-900;
+                        }
+
+                        &:nth-child(2) {
+                            color: $grey-600;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

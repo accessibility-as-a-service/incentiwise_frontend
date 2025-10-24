@@ -1,0 +1,11 @@
+@import '../../../../styles/base';
+
+.root {
+    display: grid;
+    grid-template-columns: toRem(260) 1fr;
+    gap: toRem(16);
+    //height: calc(100dvh - 56px - 64px - 33px);
+
+    &Cildren {
+    }
+}

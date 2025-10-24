@@ -1,0 +1,195 @@
+@import '../../../styles/base';
+
+.root {
+    padding: toRem(24) !important;
+    margin: 0;
+    border: 1px solid $grey-300;
+    border-radius: toRem(12);
+    background-color: white;
+
+    &Button {
+        text-align: end;
+
+        > button > span {
+            display: flex !important;
+            align-items: center !important;
+            gap: toRem(4);
+        }
+    }
+
+    & > li {
+        border: none !important;
+        margin: toRem(10) 0;
+
+        > div {
+            > div {
+                margin: 0;
+                padding: toRem(10) 0;
+            }
+        }
+
+        & > h2 {
+            border: 1px solid $grey-300;
+            border-radius: toRem(10);
+            background-color: white;
+
+            & > button {
+                flex-direction: revert !important;
+                justify-content: flex-start;
+                gap: 1rem;
+            }
+        }
+    }
+
+    &Accordion {
+        &Head {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+
+            &Heading {
+                &Top {
+                    display: flex;
+                    align-items: center;
+                    gap: toRem(10);
+
+                    &Name {
+                        @include paragraph-demibold-20;
+                    }
+                }
+
+                &Subheading {
+                    @include paragraph-normal-14;
+                }
+            }
+        }
+
+        &Teams {
+            margin-top: toRem(10);
+
+            &Noteams {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: toRem(10);
+
+                > div {
+                    display: flex;
+                    flex-direction: column;
+                    text-align: center;
+
+                    span:first-child {
+                        @include paragraph-medium-14;
+                    }
+
+                    span:last-child {
+                        @include paragraph-normal-14;
+                        color: $grey-600;
+                    }
+                }
+            }
+
+            &Header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: toRem(10);
+
+                &:first-child {
+                    @include paragraph-demibold-14;
+                }
+            }
+
+            &Acc {
+                &Title {
+                    display: flex;
+                    width: 100%;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    &Badge {
+                        display: flex;
+                        align-items: center;
+                        gap: 1rem;
+                    }
+                }
+
+                > li {
+                    border: none !important;
+
+                    & > h2 {
+                        margin: toRem(10) 0;
+                        border: 1px solid $grey-300;
+                        border-radius: toRem(10);
+                        background-color: white;
+
+                        & > button {
+                            flex-direction: revert !important;
+                            justify-content: flex-start;
+                            gap: 1rem;
+                        }
+                    }
+
+                    > div {
+                        > div {
+                            margin-top: toRem(-10);
+                            padding: toRem(10) 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &Allocation {
+        &Header {
+            @include display-flex-space;
+            margin-bottom: toRem(12);
+
+            span {
+                @include caption-bold;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+            }
+
+            &Button {
+                max-width: toRem(250) !important;
+
+                > span {
+                    display: flex !important;
+                    align-items: center !important;
+                    gap: toRem(4);
+                }
+            }
+        }
+
+        &Top {
+            @include display-flex-align;
+
+            &Points {
+                @include paragraph-demibold-20;
+                margin-right: toRem(4);
+            }
+
+            &Span {
+                @include paragraph-semibold;
+            }
+        }
+
+        &Bottom {
+            @include display-flex-space;
+            margin-top: toRem(8);
+
+            span {
+                @include paragraph-medium-14;
+            }
+        }
+    }
+}
+
+.skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(10);
+}

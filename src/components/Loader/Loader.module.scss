@@ -1,0 +1,40 @@
+@import '../../styles/base';
+
+.root {
+    @include display-flex-center;
+
+    // svg {
+    //     animation: rotate 2s linear infinite;
+    // }
+
+    &Small {
+        svg {
+            width: toRem(18);
+            height: toRem(18);
+        }
+    }
+
+    &Medium {
+        svg {
+            width: toRem(30);
+            height: toRem(30);
+        }
+    }
+
+    &Large {
+        svg {
+            width: toRem(60);
+            height: toRem(60);
+        }
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

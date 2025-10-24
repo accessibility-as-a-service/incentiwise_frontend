@@ -1,0 +1,11 @@
+.eslintrc.js
+*.scss.d.ts
+build/**
+config/jest/**
+dist/**
+node_modules/**
+public/**
+*.js.snap
+coverage/**
+next.config.js
+scripts/

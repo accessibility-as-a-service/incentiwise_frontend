@@ -1,0 +1,19 @@
+@import '../../styles/base';
+
+.root {
+    border-radius: 33px;
+    height: toRem(8);
+    width: 100%;
+    position: relative;
+    background: $grey-200;
+
+    &Slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 33px;
+        background: $blue-500;
+        height: 100%;
+        width: 33%;
+    }
+}

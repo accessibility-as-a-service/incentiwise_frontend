@@ -1,0 +1,35 @@
+@import '../../../../../styles/base';
+
+.root {
+    padding: toRem(24) toRem(12) toRem(12);
+    height: fit-content;
+
+    &Badge {
+        span {
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 12px;
+        }
+    }
+
+    &Top {
+        & > div {
+            @include display-flex-align;
+
+            span {
+                @include display-large;
+            }
+        }
+
+        span {
+            @include paragraph-normal-14;
+        }
+    }
+
+    &Bottom {
+        margin-top: toRem(16);
+        @include paragraph-normal-14;
+        background: $grey-100;
+    }
+}

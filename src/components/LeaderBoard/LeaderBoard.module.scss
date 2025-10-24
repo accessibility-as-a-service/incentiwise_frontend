@@ -1,0 +1,428 @@
+@import '../../styles/base';
+
+.root {
+    background: white;
+    border-radius: toRem(12);
+    border: 1px solid $grey-300;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: toRem(20);
+
+    &Header {
+        margin: 0;
+        padding: toRem(12) toRem(16);
+        // background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-bottom: 1px solid #e2e8f0;
+
+        &Content {
+            @include display-flex-space;
+            align-items: center;
+
+            &TitleSection {
+                display: flex;
+                align-items: center;
+                gap: toRem(12);
+
+                &TrophyIcon {
+                    font-size: toRem(18);
+                    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+                }
+
+                &Title {
+                    @include header-text;
+                    color: #1e293b;
+                    font-weight: 700;
+                    font-size: toRem(16);
+                }
+            }
+
+            &EntriesCount {
+                @include paragraph-medium-14;
+                color: #64748b;
+                background: rgba(255, 255, 255, 0.7);
+                padding: toRem(4) toRem(8);
+                border-radius: toRem(12);
+                font-size: toRem(10);
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.3px;
+            }
+
+            &SeeAllLink {
+                @include paragraph-medium-14;
+                color: #3b82f6;
+                cursor: pointer;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                gap: toRem(6);
+                padding: toRem(6) toRem(12);
+                background: rgba(59, 130, 246, 0.1);
+                border-radius: toRem(6);
+                transition: all 0.2s ease;
+                font-weight: 600;
+                font-size: toRem(13);
+
+                &:hover {
+                    background: rgba(59, 130, 246, 0.2);
+                    transform: translateX(2px);
+                }
+
+                &ArrowIcon {
+                    font-size: toRem(14);
+                    font-weight: bold;
+                    transition: transform 0.2s ease;
+                }
+
+                &:hover &ArrowIcon {
+                    transform: translateX(2px);
+                }
+            }
+        }
+    }
+
+    &Body {
+        margin: 0;
+        padding: toRem(12);
+
+        &Topthree {
+            display: flex;
+            justify-content: center;
+            gap: toRem(4);
+            width: 100%;
+            margin-bottom: toRem(20);
+
+            img {
+                border-radius: 50%;
+                // border: 2px solid $orange-300;
+                box-shadow: 0 0 8px 2px rgba(192, 192, 192, 0.8);
+            }
+
+            &Name {
+                font-size: toRem(15) !important;
+                font-weight: 500 !important;
+                text-align: center !important;
+            }
+
+            &One {
+                &Avatar {
+                    height: toRem(80) !important;
+                    width: toRem(80) !important;
+                    font-size: toRem(20) !important;
+                    // border: 2px solid $orange-300 !important;
+                    box-shadow: 0 0 8px 2px rgba(255, 215, 0, 0.8);
+                    /* Gold glow */
+                }
+            }
+
+            &Two {
+                &Avatar {
+                    height: toRem(70) !important;
+                    width: toRem(70) !important;
+                    font-size: toRem(20) !important;
+                    // border: 2px solid $orange-300 !important;
+                    box-shadow: 0 0 8px 2px rgba(192, 192, 192, 0.8);
+                    /* Silver glow */
+                }
+            }
+
+            &Three {
+                &Avatar {
+                    height: toRem(70) !important;
+                    width: toRem(70) !important;
+                    font-size: toRem(20) !important;
+                    // border: 2px solid $orange-300 !important;
+                    box-shadow: 0 0 8px 2px rgba(205, 127, 50, 0.8);
+                    /* Bronze glow */
+                }
+            }
+
+            &First {
+                display: flex;
+                flex-direction: column;
+                gap: toRem(5);
+                align-items: center;
+                cursor: pointer;
+                > span {
+                    font-size: toRem(20);
+                    font-weight: 600;
+                    color: $grey-500;
+                }
+            }
+
+            &Second {
+                margin-top: toRem(50);
+                display: flex;
+                flex-direction: column;
+                gap: toRem(5);
+                align-items: center;
+                cursor: pointer;
+                > span {
+                    text-align: center;
+                    font-size: toRem(20);
+                    font-weight: 600;
+                    color: $grey-500;
+                }
+            }
+
+            &Third {
+                margin-top: toRem(100);
+                display: flex;
+                flex-direction: column;
+                gap: toRem(5);
+                align-items: center;
+
+                > span {
+                    text-align: center;
+                    font-size: toRem(20);
+                    font-weight: 600;
+                    color: $grey-500;
+                }
+            }
+
+            &Element {
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        &Elements {
+            @include display-flex-column;
+            gap: toRem(12);
+        }
+
+        &Element {
+            display: grid;
+            grid-template-columns: toRem(40) 1fr toRem(40);
+            align-items: center;
+            // height: toRem(48);
+            background: #f8fafc;
+
+            border-radius: toRem(8);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+            padding: toRem(12);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+                border-color: #e2e8f0;
+            }
+
+            &:last-child {
+                border: none;
+            }
+
+            &Rank {
+                > span {
+                    font-size: toRem(16);
+                    font-weight: 500;
+                    color: $grey-500;
+                }
+            }
+
+            &RankSection {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100%;
+                padding: toRem(6);
+
+                &MedalContainer {
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: toRem(2);
+
+                    &MedalIcon {
+                        height: toRem(24);
+                        width: toRem(24);
+                        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+                    }
+
+                    &RankNumber {
+                        font-size: toRem(10);
+                        font-weight: 700;
+                        color: #1e293b;
+                        background: rgba(255, 255, 255, 0.9);
+                        padding: toRem(1) toRem(4);
+                        border-radius: toRem(8);
+                        min-width: toRem(16);
+                        text-align: center;
+                    }
+                }
+
+                &RankNumber {
+                    font-size: toRem(17);
+                    font-weight: 700;
+                    color: $grey-500;
+                }
+
+                &RankBadge {
+                    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+                    border-radius: toRem(12);
+                    padding: toRem(4) toRem(8);
+                    min-width: toRem(28);
+                    text-align: center;
+                    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+
+                    &RankText {
+                        color: white;
+                        font-weight: 700;
+                        font-size: toRem(11);
+                    }
+                }
+            }
+
+            &UserName {
+                > div > div {
+                    &:first-child {
+                        > div > div {
+                            width: toRem(44);
+                            height: toRem(44);
+                        }
+                    }
+                }
+            }
+
+            &UserSection {
+                padding: toRem(6) toRem(12);
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+
+            &ScoreSection {
+                display: flex;
+                align-items: center;
+                gap: toRem(6);
+                padding: toRem(6) toRem(12);
+                height: 100%;
+                justify-content: center;
+
+                &BadgeIcon {
+                    svg {
+                        height: toRem(22);
+                        width: toRem(22);
+
+                        path {
+                            stroke: #3b82f6;
+                        }
+                    }
+                }
+
+                &ScoreContent {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: toRem(1);
+
+                    &ScoreValue {
+                        font-size: toRem(14);
+                        font-weight: 700;
+                        color: $blue-500;
+                    }
+
+                    &ScoreLabel {
+                        font-size: toRem(9);
+                        color: #6b7280;
+                        text-transform: uppercase;
+                        letter-spacing: 0.3px;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+    }
+
+    &One {
+        // background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    }
+
+    &Two {
+        // background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        margin-top: toRem(60);
+    }
+
+    &Three {
+        // background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+        margin-top: toRem(60);
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .root {
+        &Header {
+            padding: toRem(10) toRem(14);
+
+            &TitleSection {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: toRem(6);
+            }
+
+            &SeeAllLink {
+                padding: toRem(4) toRem(8);
+                font-size: toRem(12);
+            }
+        }
+
+        &Body {
+            padding: toRem(8);
+
+            &Element {
+                grid-template-columns: toRem(40) 1fr toRem(80);
+                height: toRem(40);
+                gap: toRem(6);
+
+                &RankSection {
+                    padding: toRem(3);
+
+                    &MedalContainer &MedalIcon {
+                        height: toRem(20);
+                        width: toRem(20);
+                    }
+
+                    &RankBadge {
+                        padding: toRem(3) toRem(6);
+                        min-width: toRem(24);
+
+                        &RankText {
+                            font-size: toRem(10);
+                        }
+                    }
+                }
+
+                &UserSection {
+                    padding: toRem(4) toRem(8);
+                }
+
+                &ScoreSection {
+                    padding: toRem(4) toRem(8);
+                    gap: toRem(4);
+
+                    &BadgeIcon svg {
+                        height: toRem(14);
+                        width: toRem(14);
+                    }
+
+                    &ScoreContent {
+                        &ScoreValue {
+                            font-size: toRem(12);
+                        }
+
+                        &ScoreLabel {
+                            font-size: toRem(8);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

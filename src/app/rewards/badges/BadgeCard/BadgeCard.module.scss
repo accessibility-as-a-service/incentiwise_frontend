@@ -1,0 +1,117 @@
+@import '../../../../styles/base';
+
+.root {
+    padding: 0;
+
+    &Top {
+        padding: toRem(16);
+        cursor: pointer;
+    }
+
+    &Heading {
+        @include display-flex-space;
+        align-items: flex-start;
+
+        &Left {
+            @include display-flex-align;
+            gap: toRem(12);
+
+            & > div {
+                @include display-flex-column;
+
+                & > span {
+                    @include paragraph-demibold-20;
+                    line-height: 32px;
+                }
+            }
+        }
+
+        &Element {
+            &:nth-child(1) {
+                @include display-flex-align;
+                flex-direction: column;
+                align-items: flex-start;
+
+                span {
+                    &:first-child {
+                        @include paragraph-medium-14;
+                        color: $grey-900;
+                    }
+
+                    &:last-child {
+                        @include paragraph-normal-14;
+                        color: $grey-600;
+                    }
+                }
+            }
+
+            &:nth-child(4) {
+                width: auto;
+            }
+
+            &:nth-child(5) {
+                @include display-flex-align;
+                gap: toEm(6);
+            }
+
+            &Pop {
+                @include display-flex-column;
+                padding: toRem(8) toRem(3);
+
+                p {
+                    @include paragraph-normal-14;
+                    padding: toRem(6) toRem(8);
+                    cursor: pointer;
+                    font-family: sans-serif;
+                }
+            }
+        }
+    }
+
+    &Middle {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: toRem(12);
+        margin-top: toRem(16);
+        margin-bottom: toRem(12);
+
+        &Item {
+            @include display-flex-column;
+
+            & > div {
+                @include display-flex-align;
+                gap: toRem(4);
+
+                svg {
+                    width: toRem(24);
+                    height: toRem(24);
+                }
+
+                & > span {
+                    @include paragraph-demibold-20;
+                    margin-bottom: toRem(-3);
+                }
+            }
+
+            & > span {
+                @include paragraph-normal-14;
+                color: $grey-600;
+            }
+        }
+    }
+
+    &Bottom {
+        @include display-flex-space;
+        padding: toRem(12);
+        border-top: 1px solid $grey-200;
+
+        & > div {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+
+        & > span {
+            @include caption-normal;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+@import '../../styles/base';
+
+.root {
+    @include display-flex-center;
+    flex-direction: column;
+    gap: toRem(4);
+    height: calc(100dvh - toRem(350));
+
+    img {
+        margin-bottom: toRem(12);
+    }
+
+    &Text1 {
+        @include paragraph-normal-14;
+        text-align: center;
+    }
+
+    &Text2 {
+        @include paragraph-normal-14;
+        text-align: center;
+        color: $grey-500;
+    }
+
+    button {
+        margin-top: toRem(16);
+    }
+}

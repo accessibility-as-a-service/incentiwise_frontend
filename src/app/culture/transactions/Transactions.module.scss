@@ -1,0 +1,125 @@
+@import '../../../styles/base';
+
+.root {
+    &Empty {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(4);
+        height: calc(100dvh - toRem(350));
+
+        img {
+            margin-bottom: toRem(12);
+        }
+
+        span {
+            @include paragraph-normal-14;
+            text-align: center;
+
+            &:last-child {
+                color: $grey-500;
+            }
+        }
+    }
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        span {
+            @include caption-bold;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+        }
+
+        &Right {
+            @include display-flex-space;
+            gap: toRem(8);
+        }
+    }
+
+    &Body {
+        padding: 0;
+
+        &Header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr toRem(50);
+            background: $grey-100;
+            padding: toEm(12) toEm(12) toEm(12) toEm(16);
+            border-bottom: 1px solid $grey-300;
+            height: toRem(48);
+
+            span {
+                &:last-child {
+                    text-align: right;
+                }
+            }
+        }
+
+        &Items {
+            height: calc(100% - 47px);
+            overflow: auto;
+        }
+
+        &Item {
+            //@include elipsis;
+            height: toRem(64);
+            align-items: center;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr toRem(50);
+            border-bottom: 1px solid $grey-300;
+            padding: toEm(16);
+
+            //max-width: 150px;
+
+            &:last-child {
+                border: none;
+            }
+
+            &Element {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+
+                &:nth-child(1),
+                &:nth-child(2),
+                &:nth-child(3),
+                &:nth-child(4) {
+                    @include display-flex-align;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+
+                    span {
+                        &:first-child {
+                            @include paragraph-medium-14;
+                            color: $grey-900;
+                        }
+
+                        &:last-child {
+                            @include paragraph-normal-14;
+                            color: $grey-600;
+                        }
+                    }
+                }
+
+                &:last-child {
+                    text-align: right;
+                }
+
+                &Pop {
+                    @include display-flex-column;
+                    padding: toRem(8) toRem(3);
+
+                    p {
+                        @include paragraph-normal-14;
+                        padding: toRem(6) toRem(8);
+                        cursor: pointer;
+                        font-family: sans-serif;
+                    }
+                }
+            }
+        }
+    }
+}

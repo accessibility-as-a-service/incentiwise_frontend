@@ -1,0 +1,34 @@
+@import '../../../../styles/base';
+
+.root {
+    &Images {
+        max-height: toRem(550);
+        display: grid;
+        grid-template-row: repeat(4, 1fr);
+        gap: toRem(10);
+        overflow: scroll;
+
+        &Input {
+            width: 600px;
+
+            button {
+                margin-top: toRem(10);
+            }
+        }
+
+        img {
+            object-fit: cover;
+        }
+
+        &Img {
+            position: relative;
+
+            &Close {
+                cursor: pointer;
+                position: absolute;
+                top: 0px;
+                right: 10px;
+            }
+        }
+    }
+}

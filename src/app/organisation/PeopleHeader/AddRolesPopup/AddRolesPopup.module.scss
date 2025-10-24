@@ -1,0 +1,41 @@
+@import '../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        border-bottom: 1px solid $grey-300;
+        padding-bottom: toEm(12);
+
+        span {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+    }
+
+    &Form {
+        margin-top: toEm(12);
+        display: grid;
+        grid-template-columns: 1fr toRem(180);
+        align-items: flex-end;
+        gap: toEm(16);
+
+        &Item {
+            margin-bottom: 0 !important;
+        }
+
+        button {
+            height: toRem(38);
+        }
+    }
+
+    &Body {
+        @include display-flex-column;
+        gap: toEm(6);
+
+        &Item {
+            padding: toRem(8);
+            background: $grey-100;
+            border-radius: toRem(8);
+        }
+    }
+}

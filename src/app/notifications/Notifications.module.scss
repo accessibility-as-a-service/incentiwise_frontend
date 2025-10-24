@@ -1,0 +1,45 @@
+@import '../../styles/base';
+
+.root {
+    @include container-padding;
+
+    height: calc(100dvh - 78px);
+    display: grid;
+    grid-template-rows: 99px 1fr;
+    overflow: hidden;
+
+    &Header {
+        display: grid;
+        grid-template-columns: toRem(280) 1fr;
+        gap: toRem(16);
+        align-items: flex-end;
+
+        &Left {
+            @include display-flex-align;
+            padding: toRem(22) toRem(12);
+            gap: toRem(3);
+            color: $grey-600;
+        }
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: toRem(280) 1fr;
+        gap: toRem(16);
+        max-height: calc(100dvh - 179px);
+    }
+
+    &Nav {
+        padding: toRem(12) toRem(20);
+        border-left: 3px solid transparent;
+        cursor: pointer;
+        transition:
+            background 0.1s,
+            border-left 0.1s;
+
+        &Active {
+            border-color: $blue-600;
+            background: $blue-100;
+        }
+    }
+}

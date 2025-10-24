@@ -1,0 +1,91 @@
+@import '../../../styles/base';
+
+.root {
+    @include card;
+    padding: 0;
+    height: 650px;
+    overflow: scroll;
+
+    &Header {
+        display: grid;
+        grid-template-columns: 1.5fr 1.5fr 1fr 0.8fr 0.72fr 0.6fr;
+        background: $grey-100;
+        padding: toEm(12) toEm(12) toEm(12) toEm(16);
+        border-bottom: 1px solid $grey-300;
+        height: toRem(48);
+
+        span {
+            &:last-child {
+                text-align: right;
+            }
+        }
+    }
+
+    &Item {
+        height: toRem(64);
+        align-items: center;
+        display: grid;
+        grid-template-columns: 1.5fr 1.5fr 1fr 0.8fr 0.72fr 0.6fr;
+        border-bottom: 1px solid $grey-300;
+        padding: toEm(16);
+
+        &:last-child {
+            border: none;
+        }
+
+        &Element {
+            &:nth-child(1),
+            &:nth-child(2) {
+                @include display-flex-align;
+                flex-direction: column;
+                align-items: flex-start;
+
+                span {
+                    &:first-child {
+                        @include paragraph-medium-14;
+                        color: $grey-900;
+                    }
+
+                    &:last-child {
+                        @include paragraph-normal-14;
+                        color: $grey-600;
+                    }
+                }
+            }
+
+            &:nth-child(4) {
+                @include display-flex-align;
+                gap: toEm(6);
+
+                svg {
+                    width: toRem(24);
+                    height: toRem(24);
+                }
+
+                & > span {
+                    margin-bottom: toRem(-4);
+                }
+            }
+
+            &:last-child {
+                text-align: right;
+            }
+
+            &Pop {
+                @include display-flex-column;
+                padding: toRem(8) toRem(3);
+
+                p {
+                    @include paragraph-normal-14;
+                    padding: toRem(6) toRem(8);
+                    cursor: pointer;
+                    font-family: sans-serif;
+                }
+            }
+        }
+    }
+
+    &Loading {
+        @include loading;
+    }
+}

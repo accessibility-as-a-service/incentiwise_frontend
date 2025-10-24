@@ -1,0 +1,44 @@
+@import '../../../styles/base';
+
+.root {
+    //background: $grey-150;
+    border-radius: toRem(8);
+    padding: toRem(24) toRem(4);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    gap: toRem(36);
+
+    &Menu {
+        margin-left: toRem(10);
+        cursor: pointer;
+
+        svg {
+            height: toRem(25);
+            width: toRem(25);
+        }
+
+        &:hover {
+            width: toRem(80);
+        }
+    }
+
+    &Top {
+        //@include display-flex-center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: start;
+        gap: toRem(12);
+
+        > span {
+            width: 100%;
+        }
+
+        &Line {
+            border-bottom: 1px solid $grey-400;
+            width: 100%;
+        }
+    }
+}

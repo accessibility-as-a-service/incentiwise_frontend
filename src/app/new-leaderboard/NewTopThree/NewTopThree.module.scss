@@ -1,0 +1,154 @@
+@import '../../../styles/base';
+
+.root {
+    &Top {
+        &Btn {
+            padding: toRem(12);
+            color: black;
+        }
+
+        &Medal {
+            @include display-flex-center;
+            gap: toRem(42);
+            align-items: end !important;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+            padding: toRem(20);
+
+            &Image {
+                z-index: 2;
+                text-align: center;
+                position: relative;
+                width: toRem(150);
+
+                &Img {
+                    z-index: 2;
+                    bottom: 17px;
+                    left: 44px;
+                    position: absolute;
+                    border: 2px solid white;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    font-size: toRem(24) !important;
+                }
+
+                &Div {
+                    width: 4rem !important;
+                    height: 4rem !important;
+                    left: 43px;
+                    font-size: toRem(24) !important;
+                    bottom: 16px;
+                }
+            }
+
+            &Details {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: toRem(150);
+
+                :first-child {
+                    @include paragraph-demibold-14;
+
+                    font-size: toRem(16) !important;
+                }
+
+                span {
+                    @include paragraph-normal-14;
+                    text-align: center;
+                    color: white;
+                    //@include elipsis;
+                }
+            }
+
+            &First {
+                height: toRem(100) !important;
+                background: linear-gradient(360deg, #565ff0 0%, #a2a7fd 100%);
+
+                div {
+                    //@include paragraph-demibold-20;
+                    font-size: 36px;
+                    color: $grey-300;
+                    font-weight: 600;
+                }
+            }
+
+            &Second {
+                height: toRem(130) !important;
+                background: linear-gradient(360deg, #565ff0 0%, #a2a7fd 100%);
+
+                div {
+                    font-size: 36px;
+                    font-weight: 600;
+                    color: $yellow-500;
+                }
+            }
+
+            &Third {
+                height: toRem(70) !important;
+                background: linear-gradient(360deg, #565ff0 0%, #a2a7fd 100%);
+
+                div {
+                    font-size: 36px;
+                    font-weight: 600;
+                    color: #87523d;
+                }
+            }
+        }
+    }
+}
+
+.medal {
+    @include display-flex-center;
+    flex-direction: column;
+    padding: toRem(16);
+    box-shadow: rgba(0, 0, 0, 0.04) 10px 0px 10px;
+    border-radius: 8px;
+    width: toRem(150);
+
+    &Image {
+        position: relative;
+
+        &User {
+            top: 25px;
+            position: absolute;
+            left: 9px;
+
+            img {
+                border-radius: 50%;
+                width: 62px;
+                height: 62px;
+                object-fit: cover;
+            }
+        }
+    }
+
+    &Body {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(3);
+        margin-top: toRem(24);
+
+        &Position {
+            font-weight: bold;
+
+            &Profile {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: toRem(8);
+            }
+        }
+
+        h6 {
+            @include elipsis(toRem(110px));
+            @include paragraph-semibold;
+            //text-align: center;
+            color: #725858;
+        }
+
+        &Bottom {
+            @include display-flex-center;
+        }
+    }
+}

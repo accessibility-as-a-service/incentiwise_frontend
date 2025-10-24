@@ -1,0 +1,49 @@
+@import '../../../../styles/base';
+
+.root {
+    &Heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        p {
+            @include header-text;
+        }
+
+        &Right {
+            display: flex;
+            justify-content: center;
+            gap: toRem(10);
+
+            span {
+                @include paragraph-normal-14;
+            }
+
+            &Button {
+                &Btn {
+                    > span {
+                        display: flex;
+                        align-items: center;
+                        gap: toRem(4);
+                    }
+                }
+            }
+        }
+    }
+
+    &Noteam {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: toRem(300);
+
+        > span {
+            font-size: 16px;
+            font-weight: 500;
+        }
+    }
+
+    &Teams {
+        padding: toRem(15) toRem(0);
+    }
+}

@@ -1,0 +1,17 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-center;
+    flex-direction: column;
+    min-height: toRem(220);
+
+    p,
+    span {
+        @include paragraph-normal-14;
+    }
+
+    span {
+        margin-top: toRem(4);
+        color: $grey-500;
+    }
+}

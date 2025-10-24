@@ -1,0 +1,45 @@
+@import './base';
+
+.root {
+    height: 100%;
+    overflow: hidden;
+
+    &Header {
+        @include display-flex-space;
+        align-items: flex-end;
+        border-bottom: 1px solid $grey-300;
+        padding-right: toEm(16);
+
+        &Tabs {
+            height: toRem(56);
+
+            & > div {
+                height: toRem(56);
+
+                & > div {
+                    &:last-child {
+                        border-right: 1px solid $grey-300;
+                    }
+                }
+            }
+        }
+
+        &Right {
+            @include display-flex-center;
+            height: toRem(56);
+        }
+    }
+
+    &Body {
+        padding: toEm(16);
+        background: $grey-100;
+        height: calc(100% - 57px);
+        overflow: hidden;
+    }
+
+    &Analytics {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        //height: 100%;
+    }
+}

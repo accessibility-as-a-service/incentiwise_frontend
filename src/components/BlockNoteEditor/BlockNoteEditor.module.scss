@@ -1,0 +1,11 @@
+@import '../../styles/base';
+
+.root {
+    border: toRem(1) solid $grey-300;
+    border-radius: toRem(5);
+    height: toRem(500);
+    width: 100%;
+    margin: toRem(10) toRem(0);
+    padding: toRem(10);
+    overflow: scroll;
+}

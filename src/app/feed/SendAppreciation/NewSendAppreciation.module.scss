@@ -1,0 +1,707 @@
+@import '../../../styles/base';
+
+.root {
+    @include card;
+    height: toRem(88);
+    min-height: toRem(88);
+    transition: min-height 0.2s ease-in-out;
+    overflow: hidden;
+    border-radius: toRem(20);
+    border: none;
+
+    &Expand {
+        min-height: toRem(142);
+        height: auto;
+    }
+
+    &Body {
+        display: grid;
+        grid-template-columns: 8% 90%;
+        align-items: start;
+    }
+
+    &Tags {
+        margin-left: toRem(62);
+        margin-bottom: toRem(8);
+
+        &RecipientsList {
+            display: flex;
+            flex-wrap: wrap;
+            gap: toRem(8);
+
+            &RecipientTag {
+                display: flex;
+                align-items: center;
+                gap: toRem(6);
+                background: white;
+                border: 1px solid #d1d5db;
+                border-radius: toRem(20);
+                padding: toRem(6) toRem(12);
+                transition: all 0.2s ease;
+
+                &RecipientName {
+                    font-size: toRem(13);
+                    font-weight: 500;
+                    color: #374151;
+                }
+
+                &RemoveButton {
+                    @include display-flex-center;
+                    width: toRem(18);
+                    height: toRem(18);
+                    border: none;
+                    background: #f3f4f6;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        background: #e5e7eb;
+                        transform: scale(1.1);
+                    }
+
+                    svg {
+                        width: toRem(12);
+                        height: toRem(12);
+                    }
+                }
+            }
+        }
+
+        // span {
+        //   @include display-flex-align;
+        //   width: max-content;
+        //   padding: toRem(2) toRem(4);
+        //   border-radius: toRem(50);
+        // }
+
+        &Close {
+            cursor: pointer;
+        }
+    }
+
+    &Left {
+        img {
+            object-fit: cover;
+        }
+
+        &Div {
+            height: toRem(48);
+            width: toRem(48);
+        }
+    }
+
+    &Right {
+        display: flex;
+        flex-direction: column;
+        gap: toRem(12);
+        padding-top: toRem(4);
+
+        &Top {
+            display: flex;
+            align-items: center;
+            gap: toRem(12);
+
+            &Input {
+                border: 1px solid $grey-400;
+                color: black;
+                border-radius: toRem(50);
+                background-color: $grey-100;
+                width: 100%;
+                padding: toRem(8);
+                direction: ltr;
+                text-align: left;
+                unicode-bidi: plaintext;
+            }
+
+            img {
+                object-fit: cover;
+            }
+
+            input {
+                border: 1px solid $grey-200;
+                color: black;
+                border-radius: toRem(12);
+                background-color: $grey-100;
+
+                &:focus,
+                &:active {
+                    border: 1px solid $grey-400 !important;
+
+                    outline: none !important;
+                    box-shadow: none !important;
+                }
+            }
+
+            &User {
+                //@include paragraph-normal-14;
+                padding: toRem(12);
+                display: flex !important;
+                flex-direction: column;
+                gap: toRem(4);
+                min-height: auto;
+                max-height: toRem(400);
+                overflow: scroll;
+                font-family: 'Work Sans', 'Work Sans Fallback', serif;
+                height: 100%;
+
+                > div {
+                    cursor: pointer !important;
+                    @include paragraph-normal-14;
+
+                    .rootDetails {
+                    }
+                }
+
+                &Skeleton {
+                    display: flex;
+                    height: toRem(32);
+                    width: toRem(200);
+                    //border: 1px solid red;
+
+                    > :first-child {
+                        width: 30%;
+                    }
+                }
+
+                &Hightlighted {
+                    background-color: $grey-150;
+                    border-radius: 6px;
+                }
+            }
+
+            &Wrapper {
+                position: relative;
+
+                &Leftarr,
+                &Rightarr {
+                    position: absolute;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    z-index: 2;
+                    border-radius: 50%;
+                    padding: toRem(6);
+                    cursor: pointer;
+                    user-select: none;
+
+                    svg {
+                        height: toRem(20);
+                        width: toRem(20);
+                    }
+                }
+
+                &Leftarr {
+                    left: toRem(-35);
+                }
+
+                &Rightarr {
+                    right: toRem(-35);
+                }
+
+                &Image {
+                    &Img {
+                        position: relative;
+                        width: 100%;
+
+                        img {
+                            width: 100% !important;
+                            border-radius: toRem(12);
+                            object-fit: cover;
+                        }
+
+                        span {
+                            @include display-flex-center;
+                            position: absolute;
+                            background: $grey-800;
+                            padding: toRem(4);
+                            top: toRem(8);
+                            right: toRem(8);
+                            cursor: pointer;
+                            border-radius: toRem(8);
+                        }
+                    }
+                }
+
+                &Grid {
+                    display: flex;
+                    align-items: center;
+                    overflow-y: auto;
+                    width: 100%;
+                    gap: toRem(8);
+                    position: relative;
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+
+                    &Img {
+                        position: relative;
+
+                        img {
+                            width: toRem(335);
+                            height: toRem(250);
+                            border-radius: toRem(12);
+                            object-fit: cover;
+                        }
+
+                        span {
+                            @include display-flex-center;
+                            position: absolute;
+                            background: $grey-800;
+                            padding: toRem(4);
+                            top: toRem(8);
+                            right: toRem(8);
+                            cursor: pointer;
+                            border-radius: toRem(8);
+                        }
+                    }
+                }
+            }
+        }
+
+        &BadgeSection {
+            &Display {
+                display: flex;
+                align-items: center;
+                gap: toRem(12);
+                background: $grey-100;
+                border: 1px solid $grey-400;
+                border-radius: toRem(12);
+                padding: toRem(16);
+                position: relative;
+
+                &Avatar {
+                    border: 2px solid white;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                }
+
+                &Info {
+                    display: flex;
+                    flex-direction: column;
+                    gap: toRem(4);
+                    flex: 1;
+
+                    &Name {
+                        font-size: toRem(16);
+                        font-weight: 600;
+                        color: #1e293b;
+                    }
+
+                    &Points {
+                        display: flex;
+                        align-items: center;
+                        gap: toRem(4);
+                        font-size: toRem(14);
+                        color: #64748b;
+                        font-weight: 500;
+
+                        &StarIcon {
+                            width: toRem(16);
+                            height: toRem(16);
+                        }
+                    }
+                }
+
+                &RemoveButton {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: toRem(28);
+                    height: toRem(28);
+                    border: none;
+                    background: $grey-100;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        background: $grey-100;
+                        transform: scale(1.1);
+                    }
+
+                    svg {
+                        width: toRem(14);
+                        height: toRem(14);
+                    }
+                }
+            }
+        }
+
+        &Bottom {
+            @include display-flex-space;
+
+            &Left {
+                @include display-flex-align;
+                gap: toRem(8);
+
+                &Image {
+                    color: $grey-500;
+                    border: 1px solid $grey-400;
+
+                    input {
+                        background: transparent;
+                    }
+                }
+
+                button {
+                    //background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    min-height: auto;
+                    //border: 1px solid red;
+                    padding: toRem(4);
+                    //background-color: $grey-150;
+
+                    &:hover {
+                        background: transparent;
+                        //background-color: $grey-150 !important;
+                    }
+
+                    > span {
+                        @include display-flex-align;
+                        gap: toRem(4);
+
+                        svg {
+                            height: toRem(22);
+                            width: toRem(22);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &Modal {
+        height: auto;
+
+        &Box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: toRem(12) toRem(24);
+            cursor: pointer;
+            //transition: box-shadow 3s ease-in-out;
+
+            > :hover {
+                box-shadow: -1px 2px 16px -4px #a1c9f5;
+
+                scale: 1.05;
+            }
+        }
+    }
+}
+
+.modal {
+    &Content {
+        padding: 0;
+        background: white;
+        border-radius: toRem(16);
+        overflow: hidden;
+
+        &Header {
+            padding: toRem(24) toRem(24) toRem(20) toRem(24);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid #e2e8f0;
+
+            &Info {
+                margin-bottom: toRem(16);
+
+                &Title {
+                    font-size: toRem(24);
+                    font-weight: 700;
+                    color: #1e293b;
+                    margin: 0 0 toRem(8) 0;
+                }
+
+                &Subtitle {
+                    font-size: toRem(14);
+                    color: #64748b;
+                    margin: 0;
+                    line-height: 1.5;
+                }
+            }
+
+            &Stats {
+                &Count {
+                    display: inline-block;
+                    background: #3b82f6;
+                    color: white;
+                    padding: toRem(6) toRem(12);
+                    border-radius: toRem(20);
+                    font-size: toRem(12);
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+            }
+        }
+
+        &Search {
+            padding: toRem(4) toRem(24);
+            background: white;
+
+            &Input {
+                position: relative;
+                max-width: toRem(400);
+
+                &Field {
+                    width: 100%;
+                    padding: toRem(12) toRem(16) toRem(12) toRem(12);
+                    border: 2px solid #e5e7eb;
+                    border-radius: toRem(12);
+                    font-size: toRem(14);
+                    background: white;
+                    transition: all 0.2s ease;
+
+                    &:focus {
+                        border-color: #3b82f6;
+                        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+                        outline: none;
+                    }
+
+                    &::placeholder {
+                        color: #9ca3af;
+                    }
+                }
+
+                &Icon {
+                    position: absolute;
+                    left: toRem(16);
+                    top: 50%;
+                    transform: translateY(-50%);
+                    font-size: toRem(16);
+                    color: #9ca3af;
+                }
+            }
+        }
+
+        &Grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(toRem(280), 1fr));
+            gap: toRem(20);
+            padding: toRem(24);
+            max-height: toRem(500);
+            overflow-y: auto;
+
+            &Option {
+                background: white;
+                border: 2px solid #f1f5f9;
+                border-radius: toRem(16);
+                padding: toRem(20);
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+
+                &:hover {
+                    border-color: #3b82f6;
+                    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+                    transform: translateY(-4px);
+
+                    .rootModalContentGridOptionImageOverlay {
+                        opacity: 1;
+                    }
+
+                    .rootModalContentGridOptionBadgeIcon {
+                        transform: scale(1.2) rotate(10deg);
+                    }
+                }
+
+                &Image {
+                    position: relative;
+                    margin-bottom: toRem(16);
+                    display: flex;
+                    justify-content: center;
+
+                    &Avatar {
+                        border: 3px solid white;
+                        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+                        transition: all 0.3s ease;
+                    }
+
+                    &Overlay {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(59, 130, 246, 0.9);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 50%;
+                        opacity: 0;
+                        transition: all 0.3s ease;
+
+                        &Select {
+                            color: white;
+                            font-weight: 600;
+                            font-size: toRem(14);
+                            text-transform: uppercase;
+                            letter-spacing: 0.5px;
+                        }
+                    }
+                }
+
+                &Info {
+                    text-align: center;
+                    margin-bottom: toRem(16);
+
+                    &Name {
+                        font-size: toRem(16);
+                        font-weight: 600;
+                        color: #1e293b;
+                        margin: 0 0 toRem(8) 0;
+                        line-height: 1.3;
+                    }
+
+                    &Details {
+                        &Points {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: toRem(6);
+                            font-size: toRem(14);
+                            color: #64748b;
+                            font-weight: 500;
+                            margin-bottom: toRem(8);
+
+                            &StarIcon {
+                                width: toRem(16);
+                                height: toRem(16);
+                                color: #fbbf24;
+                            }
+                        }
+
+                        &Description {
+                            font-size: toRem(12);
+                            color: #9ca3af;
+                            line-height: 1.4;
+                            margin: 0;
+                            display: -webkit-box;
+                            -webkit-line-clamp: 2;
+                            -webkit-box-orient: vertical;
+                            overflow: hidden;
+                        }
+                    }
+                }
+
+                &Badge {
+                    position: absolute;
+                    top: toRem(12);
+                    right: toRem(12);
+
+                    &Icon {
+                        font-size: toRem(20);
+                        transition: all 0.3s ease;
+                    }
+                }
+            }
+        }
+
+        &Footer {
+            padding: toRem(20) toRem(24);
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            &Info {
+                &Text {
+                    font-size: toRem(13);
+                    color: #64748b;
+                    font-style: italic;
+                }
+            }
+
+            &Actions {
+                display: flex;
+                gap: toRem(12);
+
+                &CancelButton {
+                    padding: toRem(8) toRem(16);
+                    border: 1px solid #d1d5db;
+                    background: white;
+                    color: #374151;
+                    border-radius: toRem(8);
+                    font-size: toRem(14);
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        border-color: #9ca3af;
+                        background: #f9fafb;
+                    }
+                }
+
+                &HelpButton {
+                    padding: toRem(8) toRem(16);
+                    border: none;
+                    background: #3b82f6;
+                    color: white;
+                    border-radius: toRem(8);
+                    font-size: toRem(14);
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        background: #2563eb;
+                        transform: translateY(-1px);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .modal {
+        &Header {
+            padding: toRem(16) toRem(20);
+
+            &Title {
+                font-size: toRem(16);
+            }
+        }
+
+        &Content {
+            padding: toRem(16) toRem(20);
+        }
+    }
+
+    .modal {
+        &Content {
+            &Header {
+                padding: toRem(20) toRem(20) toRem(16) toRem(20);
+
+                &Info {
+                    &Title {
+                        font-size: toRem(20);
+                    }
+                }
+            }
+
+            &Search {
+                padding: toRem(16) toRem(20);
+            }
+
+            &Grid {
+                grid-template-columns: 1fr;
+                gap: toRem(16);
+                padding: toRem(20);
+                max-height: toRem(400);
+            }
+
+            &Footer {
+                padding: toRem(16) toRem(20);
+                flex-direction: column;
+                gap: toRem(12);
+                align-items: stretch;
+
+                &Actions {
+                    justify-content: center;
+                }
+            }
+        }
+    }
+}

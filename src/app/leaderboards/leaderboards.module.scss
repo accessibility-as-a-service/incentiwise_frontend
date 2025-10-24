@@ -1,0 +1,240 @@
+@import '../../styles/base';
+
+.root {
+    @include container-padding;
+    height: 100%;
+    //display: grid;
+    //grid-template-rows:  auto 1fr;
+    overflow: scroll;
+
+    &InputWrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &ClearButton {
+        position: absolute;
+        right: 10px;
+        background: transparent;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+        color: $grey-500;
+
+        &:hover {
+            color: #333;
+        }
+    }
+
+    &Input {
+        border: 1px solid $grey-300;
+        border-radius: toRem(7);
+        padding-left: toRem(8);
+        width: toRem(185);
+        columns: $grey-300;
+    }
+
+    &FullScreen {
+        padding: toRem(24);
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    &Header {
+        @include display-flex-space;
+        padding: 0 toRem(12);
+        height: toRem(56);
+        border: 1px solid $grey-300;
+        border-right: none;
+        border-left: none;
+    }
+
+    &Top {
+        display: flex;
+        justify-content: space-between;
+        border-radius: toRem(12);
+        border: 1px solid $grey-300;
+        background: var(--White, #fff);
+        margin-bottom: toRem(16);
+
+        &Btn {
+            padding: toRem(12);
+            color: black;
+        }
+
+        &Medal {
+            @include display-flex-center;
+            gap: toRem(42);
+            padding: toRem(24);
+
+            &First {
+                background: linear-gradient(180deg, #f7f9fa 0%, #d9e5eb 100%);
+
+                span {
+                    color: $grey-500;
+                }
+            }
+
+            &Second {
+                background: linear-gradient(180deg, #fef9df 0%, #f8eaa3 100%);
+
+                span {
+                    color: $yellow-800;
+                }
+            }
+
+            &Third {
+                background: linear-gradient(180deg, #fff2e4 0%, #f2c594 100%);
+
+                span {
+                    color: #87523d;
+                }
+            }
+        }
+    }
+
+    &Body {
+        display: grid;
+        grid-template-rows: toRem(52) 1fr;
+
+        &Header {
+            @include display-flex-space;
+            align-items: flex-start;
+
+            span {
+                @include caption-bold;
+                text-transform: uppercase;
+                letter-spacing: 1.6px;
+            }
+
+            &Right {
+                @include display-flex-space;
+                gap: toRem(8);
+
+                &Datepicker {
+                    > div input {
+                        height: toRem(40) !important;
+                    }
+                }
+            }
+        }
+
+        &Body {
+            @include card;
+            padding: 0 !important;
+            height: 100%;
+            //overflow-y: auto !important;
+
+            &Header {
+                display: grid;
+                grid-template-columns: 1fr 2.5fr 1.33fr 2fr 2fr 1.4fr;
+                background: $grey-100;
+                padding: toEm(12) toEm(12) toEm(12) toEm(16);
+                border-bottom: 1px solid $grey-300;
+                height: toRem(48);
+                gap: toRem(16);
+
+                span {
+                    @include paragraph-normal-14;
+                }
+            }
+
+            &Items {
+                height: calc(100% - 47px);
+                overflow: auto;
+            }
+
+            &Item {
+                height: toRem(64);
+                align-items: center;
+                display: grid;
+                grid-template-columns: 1fr 2.5fr 1.33fr 2fr 2fr 1.4fr;
+                border-bottom: 1px solid $grey-300;
+                padding: toEm(16);
+                gap: toRem(16);
+
+                &:last-child {
+                    border: none;
+                }
+
+                &Element {
+                    @include elipsis;
+
+                    &:nth-child(1) {
+                        @include display-flex-align;
+                        gap: toRem(8);
+                    }
+
+                    &:nth-child(2),
+                    &:nth-child(3),
+                    &:nth-child(4),
+                    &:nth-child(5) {
+                        @include paragraph-medium-14;
+                    }
+                }
+            }
+
+            &Loading {
+                @include loading;
+            }
+        }
+    }
+}
+
+.medal {
+    @include display-flex-center;
+    flex-direction: column;
+    padding: toRem(16);
+    box-shadow: 1px 1px 2px 0px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    width: toRem(200);
+    height: toRem(240);
+
+    &Image {
+        position: relative;
+
+        &User {
+            top: 25px;
+            position: absolute;
+            left: 9px;
+
+            img {
+                border-radius: 50%;
+                width: 62px;
+                height: 62px;
+                object-fit: cover;
+            }
+        }
+    }
+
+    &Body {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(3);
+        margin-top: toRem(24);
+
+        &Position {
+            font-weight: bold;
+
+            &Profile {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: toRem(8);
+            }
+        }
+
+        h6 {
+            @include elipsis(toRem(110px));
+            @include paragraph-semibold;
+            //text-align: center;
+            color: #725858;
+        }
+
+        &Bottom {
+            @include display-flex-center;
+        }
+    }
+}

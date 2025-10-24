@@ -1,0 +1,65 @@
+@import '../../../../../../styles/base';
+
+.root {
+    padding: toRem(12);
+    height: fit-content;
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(8);
+
+        &Title {
+            @include header-text;
+        }
+    }
+
+    &First {
+        @include display-flex-align;
+        gap: toRem(16);
+        padding: toRem(20) toRem(8);
+        border-bottom: 1px solid $grey-300;
+
+        h1 {
+            @include heading;
+        }
+
+        &Right {
+            @include display-flex-column;
+
+            &Text1 {
+                @include paragraph-normal-14;
+            }
+
+            &Text2 {
+                @include caption-normal;
+                color: $grey-600;
+            }
+
+            &Bottom {
+                @include display-flex-align;
+                gap: toRem(8);
+            }
+        }
+    }
+
+    &Second {
+        border: none;
+
+        &Stars {
+            @include display-flex-align;
+            gap: toRem(8);
+
+            svg {
+                width: toRem(32);
+                height: toRem(32);
+                margin-top: toRem(-5);
+            }
+        }
+    }
+
+    &Bottom {
+        margin-top: toRem(16);
+        @include paragraph-normal-14;
+        background: $grey-100;
+    }
+}

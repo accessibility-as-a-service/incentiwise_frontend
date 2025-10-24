@@ -1,0 +1,42 @@
+@import '../../styles/base';
+
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(12);
+    height: 100dvh;
+    z-index: 2;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    overflow: hidden;
+
+    &Title {
+        @include display-flex-space;
+        background-color: $grey-200;
+        padding: toRem(16);
+
+        span {
+            @include paragraph-medium-14;
+        }
+
+        &Close {
+            cursor: pointer;
+        }
+    }
+
+    &Tabs {
+        &Heading {
+            padding-left: toRem(16);
+            background-color: $grey-100;
+            gap: toRem(16);
+        }
+
+        &Content {
+            overflow: scroll;
+
+            > div {
+                border: none;
+                height: calc(100dvh - 120px);
+            }
+        }
+    }
+}

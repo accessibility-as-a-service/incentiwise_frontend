@@ -1,0 +1,90 @@
+@import '../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(8);
+
+        &Title {
+            @include header-text;
+        }
+    }
+
+    &First {
+        @include display-flex-space;
+        align-items: flex-end;
+        height: toRem(48);
+        margin-bottom: toRem(16);
+
+        &Left {
+            display: flex;
+            svg {
+                width: toRem(32);
+                height: toRem(32);
+                margin-bottom: toRem(-4);
+            }
+
+            span {
+                @include heading;
+                margin-left: toRem(6);
+            }
+        }
+
+        &Right {
+            display: flex;
+            align-items: center;
+            svg {
+                width: toRem(20);
+                height: toRem(20);
+                margin-bottom: toRem(-2);
+            }
+
+            span {
+                @include paragraph-demibold-20;
+                margin-left: toRem(4);
+            }
+        }
+    }
+
+    &Second {
+        @include display-flex-align;
+        gap: toRem(4);
+        margin-bottom: toRem(12);
+
+        &Left {
+            @include display-flex-align;
+            gap: toRem(4);
+        }
+
+        &Right {
+            border-radius: toRem(33);
+            height: toRem(12);
+            background: $grey-200;
+        }
+
+        &Item {
+            border-radius: toRem(33);
+            height: toRem(12);
+        }
+    }
+
+    &Third {
+        @include display-flex-align;
+        gap: toRem(16);
+
+        &Item {
+            @include display-flex-align;
+            gap: toRem(6);
+
+            &Circle {
+                width: toRem(14);
+                height: toRem(14);
+                border-radius: toRem(33);
+            }
+
+            span {
+                @include paragraph-normal-14;
+            }
+        }
+    }
+}

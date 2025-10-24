@@ -1,0 +1,155 @@
+@import '../../../styles/base';
+
+.root {
+    &Empty {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(4);
+        height: calc(100dvh - toRem(350));
+
+        img {
+            margin-bottom: toRem(12);
+        }
+
+        > span {
+            @include paragraph-normal-14;
+            text-align: center;
+
+            &:last-child {
+                color: $grey-500;
+            }
+        }
+    }
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        span {
+            @include caption-bold;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+        }
+
+        &Right {
+            @include display-flex-space;
+            gap: toRem(8);
+        }
+    }
+
+    &Body {
+        padding: 0;
+
+        &Header {
+            display: grid;
+            grid-template-columns: 2fr 2fr 0.8fr 1fr 0.8fr;
+            background: $grey-100;
+            padding: toEm(12) toEm(12) toEm(12) toEm(16);
+            border-bottom: 1px solid $grey-300;
+            height: toRem(48);
+            gap: toRem(16);
+        }
+
+        &Items {
+            height: calc(100% - 47px);
+            overflow: auto;
+        }
+
+        &Item {
+            height: toRem(64);
+            align-items: center;
+            display: grid;
+            grid-template-columns: 2fr 2fr 0.8fr 1fr 0.8fr;
+            border-bottom: 1px solid $grey-300;
+            padding: toEm(16);
+            gap: toRem(16);
+
+            &:last-child {
+                border: none;
+            }
+
+            &Element {
+                @include display-flex-align;
+                flex-direction: row !important;
+                gap: toRem(2);
+
+                &Recipients {
+                    @include display-flex-align;
+                    gap: toRem(8);
+                    margin-left: toRem(8);
+
+                    &Userimages {
+                        @include display-flex-align;
+                        gap: toRem(2);
+
+                        > div {
+                            margin-left: toRem(-8);
+                        }
+                    }
+
+                    &More {
+                        > span {
+                            @include display-flex-align;
+                            gap: toRem(4);
+                            color: $grey-500;
+                            font-size: toRem(14);
+                        }
+                    }
+                }
+
+                &:nth-child(1),
+                &:nth-child(2) {
+                    @include display-flex-align;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    > span {
+                        &:first-child {
+                            @include paragraph-medium-14;
+                            color: $grey-900;
+                        }
+
+                        &:last-child {
+                            @include paragraph-normal-14;
+                            color: $grey-600;
+                        }
+                    }
+                }
+
+                &:nth-child(4) {
+                    @include display-flex-align;
+                    gap: toEm(6);
+
+                    svg {
+                        width: toRem(24);
+                        height: toRem(24);
+                    }
+
+                    & > span {
+                        margin-bottom: toRem(-4);
+                    }
+                }
+
+                &:last-child {
+                    text-align: right;
+                }
+
+                &Pop {
+                    @include display-flex-column;
+                    padding: toRem(8) toRem(3);
+
+                    p {
+                        @include paragraph-normal-14;
+                        padding: toRem(6) toRem(8);
+                        cursor: pointer;
+                        font-family: sans-serif;
+                    }
+                }
+            }
+        }
+    }
+
+    &Loading {
+        @include loading;
+    }
+}

@@ -1,0 +1,85 @@
+@import '../../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        border-bottom: 1px solid $grey-300;
+        padding-bottom: toEm(12);
+        margin-bottom: toEm(12);
+
+        span {
+            @include paragraph-semibold;
+            color: $grey-900;
+        }
+    }
+
+    &Upload {
+        @include display-flex-column;
+        align-items: center;
+        justify-content: center;
+        gap: toRem(12);
+        background: $blue-100;
+        height: toRem(144);
+        position: relative;
+
+        &Input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            min-height: toRem(144) !important;
+            opacity: 0;
+        }
+
+        &Bottom {
+            @include display-flex-column;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(4);
+
+            span {
+                &:first-child {
+                    @include paragraph-normal-14;
+                    color: $grey-900;
+                }
+
+                &:last-child {
+                    color: $grey-500;
+                }
+            }
+        }
+    }
+
+    &Body {
+        margin-top: toEm(12);
+
+        &Card {
+            padding: 0;
+
+            &Item {
+                padding: toRem(12);
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                align-items: center;
+                border-bottom: 1px solid $grey-300;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+        }
+
+        &Desabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    }
+
+    &Footer {
+        margin-top: toRem(12) !important;
+    }
+
+    &Buttons {
+        display: flex;
+        justify-content: space-between;
+    }
+}

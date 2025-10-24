@@ -1,0 +1,93 @@
+@import '../../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    padding: toRem(12);
+    width: 100%;
+    height: 100%;
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        span {
+            @include caption-bold;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+    }
+
+    &Text1 {
+        @include paragraph-medium-14;
+    }
+
+    &Text2 {
+        @include paragraph-medium-14;
+        color: $grey-500;
+    }
+
+    &Top {
+        @include display-flex-align;
+
+        &Points {
+            @include paragraph-demibold-20;
+            margin-right: toRem(4);
+        }
+
+        &Span {
+            @include paragraph-semibold;
+        }
+    }
+
+    &Bottom {
+        @include display-flex-space;
+        margin-top: toRem(8);
+
+        span {
+            @include paragraph-medium-14;
+        }
+    }
+
+    &Approval {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(4);
+
+        img {
+            margin-bottom: toRem(12);
+        }
+
+        span {
+            text-align: center;
+        }
+
+        &Open {
+            display: grid;
+            grid-template-columns: 1fr toRem(143);
+
+            span {
+                text-align: left;
+            }
+
+            button {
+                grid-area: 1 / 2 / 3 / 3;
+            }
+
+            &Two {
+                align-items: center;
+                grid-template-columns: toRem(48) 1fr;
+                column-gap: toRem(16);
+                margin: auto 0;
+
+                img {
+                    grid-area: 1 / 1 / 3 / 2;
+                    margin: 0;
+                }
+            }
+        }
+
+        &Btn {
+            margin-top: toRem(12) !important;
+        }
+    }
+}

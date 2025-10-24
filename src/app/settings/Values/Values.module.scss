@@ -1,0 +1,45 @@
+@import '../../../styles/base';
+
+.root {
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        span {
+            @include header-text;
+        }
+
+        &Right {
+            @include display-flex-align;
+            gap: toRem(12);
+        }
+    }
+
+    &Top {
+        background: $blue-100;
+        margin-bottom: toRem(12);
+
+        h6 {
+            color: $blue-500;
+            @include paragraph-medium-14;
+            margin-bottom: toRem(4);
+        }
+
+        p {
+            @include paragraph-normal-14;
+            color: $grey-600;
+            margin-bottom: toRem(12);
+        }
+
+        &Values {
+            @include display-flex-align;
+            gap: toRem(12);
+        }
+    }
+
+    &ValuesCards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: toRem(12);
+    }
+}

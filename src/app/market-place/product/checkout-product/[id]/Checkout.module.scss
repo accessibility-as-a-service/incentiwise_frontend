@@ -1,0 +1,228 @@
+@import '../../../../../styles/base';
+
+.root {
+    padding: toRem(16) calc((100% - toRem(1400)) / 2);
+
+    &Hr {
+        border-bottom: 0.1px solid $grey-200;
+        margin: toRem(12) 0;
+    }
+
+    &Head {
+        margin-bottom: toRem(12);
+
+        span {
+            @include subheading;
+        }
+    }
+
+    &Body {
+        @include display-flex-align;
+        align-items: start;
+        gap: toRem(24);
+
+        &Left {
+            width: 70%;
+            border-radius: 0 !important;
+            padding: toRem(24) !important;
+            box-shadow:
+                rgba(17, 17, 26, 0.05) 0px 1px 0px,
+                rgba(17, 17, 26, 0.1) 0px 0px 8px;
+
+            &Cat {
+                @include section-heading-semibold;
+            }
+
+            &Center {
+                display: grid;
+                grid-template-columns: toRem(250) 1fr;
+                gap: toRem(24);
+
+                &Checkbox {
+                    @include display-flex-center;
+                    height: 100%;
+
+                    > input {
+                        height: toRem(15);
+                        width: toRem(15);
+                    }
+                }
+
+                &Img {
+                    img {
+                        height: toRem(150);
+                        width: toRem(250);
+                    }
+                }
+
+                &Desc {
+                    display: flex;
+                    flex-direction: column;
+                    gap: toRem(12);
+
+                    &First {
+                        display: flex;
+                        flex-direction: column;
+                        gap: toRem(12);
+
+                        &Name {
+                            @include font-settings(22, 500);
+                            letter-spacing: toRem(0.5);
+                            text-align: start;
+                        }
+
+                        &Qty {
+                            color: $grey-500;
+                            font-size: toRem(14);
+                        }
+
+                        &Badges {
+                            @include display-flex-align;
+                            gap: toRem(8);
+
+                            > div {
+                                border-radius: toRem(50);
+
+                                > span {
+                                    padding: toRem(6);
+                                }
+                            }
+                        }
+                    }
+
+                    //> div {
+                    //    @include display-flex-align;
+                    //    gap: toRem(24);
+                    //
+                    //}
+
+                    &Price,
+                    &Qty {
+                        @include display-flex-align;
+                        gap: toRem(8);
+
+                        > label {
+                            svg {
+                                height: toRem(25);
+                                width: toRem(25);
+                            }
+                        }
+
+                        select {
+                            font-weight: 500;
+                        }
+
+                        &Value {
+                            @include paragraph-medium-20;
+                        }
+                    }
+
+                    &Delivary {
+                        color: $grey-600;
+                    }
+                }
+
+                &Qty {
+                    @include display-flex-center;
+                    gap: toRem(8);
+                    margin-top: toRem(12);
+
+                    &Count {
+                        @include paragraph-medium-20;
+                    }
+
+                    input {
+                        text-align: center;
+                        width: toRem(60);
+                        height: toRem(36);
+                        min-height: toRem(36);
+                        border: 1px solid black;
+                        border-radius: 0;
+                        color: black;
+                        font-weight: 500;
+
+                        &::-webkit-inner-spin-button {
+                            -webkit-appearance: none;
+                            margin: 0;
+                        }
+                    }
+
+                    button {
+                        @include display-flex-align;
+                        border-radius: 50%;
+                        padding: toRem(6);
+                        max-height: none !important;
+                        height: toRem(36);
+                        min-height: toRem(36);
+                    }
+                }
+
+                &Delete {
+                    text-align: center;
+                    cursor: pointer;
+                }
+            }
+
+            &Empty {
+                padding: toRem(40);
+                display: flex;
+                flex-direction: column;
+                gap: toRem(16);
+                align-items: center;
+
+                svg {
+                    height: toRem(100);
+                    width: toRem(100);
+                }
+
+                div {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: toRem(4);
+                }
+
+                span {
+                    @include paragraph-medium-14;
+                }
+            }
+
+            &Mobile {
+                margin-bottom: toRem(8);
+            }
+
+            &Bottom {
+                text-align: end;
+            }
+        }
+
+        &Right {
+            box-shadow:
+                rgba(17, 17, 26, 0.05) 0px 1px 0px,
+                rgba(17, 17, 26, 0.1) 0px 0px 8px;
+            width: 30%;
+            border-radius: 0 !important;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(12);
+
+            &Heading {
+                @include font-settings(20, 600);
+            }
+
+            &Price {
+                @include display-flex-space;
+
+                &Name {
+                    font-size: toRem(18);
+                    font-weight: 500;
+                }
+
+                &Value {
+                    font-size: toRem(18);
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,106 @@
+@import '../../../../styles/base';
+
+.root {
+    padding: toRem(12);
+
+    &Header {
+        @include display-flex-space;
+        margin-bottom: toRem(12);
+
+        &Title {
+            @include caption-bold;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: $grey-900;
+        }
+
+        &Right {
+            @include display-flex-align;
+            gap: toRem(8);
+        }
+    }
+
+    &Empty {
+        @include display-flex-center;
+        flex-direction: column;
+        height: toRem(230);
+
+        span {
+            @include paragraph-medium-14;
+            text-align: center;
+
+            &:last-child {
+                color: $grey-500;
+            }
+        }
+    }
+
+    &YourRewards {
+        @include display-flex-align;
+        @include scroll-gap-bottom;
+        display: grid;
+        gap: toRem(12);
+        overflow: auto;
+        grid-template-columns: 1fr 1fr 1fr;
+
+        &Small {
+            display: flex;
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        &Reward {
+            min-width: toRem(400);
+            padding: 0;
+            overflow: hidden;
+
+            &Top {
+                @include display-flex-column;
+                justify-content: space-between;
+                height: toRem(160);
+                padding: toRem(16);
+
+                &Icon {
+                    @include display-flex-align;
+                    gap: toRem(8);
+
+                    div {
+                        width: toRem(32);
+                        height: toRem(32);
+                        border-radius: 33px;
+                        background: $grey-400;
+                    }
+
+                    span {
+                        @include paragraph-medium-14;
+                        font-size: toRem(20);
+                    }
+                }
+            }
+
+            &Bottom {
+                padding: toRem(12);
+
+                h3 {
+                    @include paragraph-medium-14;
+                    font-size: toRem(20);
+                }
+
+                div {
+                    @include display-flex-space;
+
+                    span {
+                        &:first-child {
+                            @include paragraph-normal-14;
+                        }
+
+                        &:last-child {
+                            @include caption-medium;
+                            color: $red-600;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

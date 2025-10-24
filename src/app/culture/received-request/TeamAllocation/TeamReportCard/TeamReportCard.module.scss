@@ -1,0 +1,146 @@
+@import '../../../../../styles/base';
+
+.root {
+    margin: toRem(20) toRem(0);
+
+    &Top {
+        display: grid;
+        grid-template-columns: 48% 1fr toRem(20);
+        align-items: center;
+
+        &First {
+            display: flex;
+            flex-direction: column;
+            gap: toRem(5);
+
+            &Name {
+                display: flex;
+                gap: toRem(7);
+                align-items: center;
+
+                &:first-child {
+                    @include paragraph-demibold-20;
+                }
+            }
+
+            &Bottom {
+                display: flex;
+                gap: toRem(8);
+                align-items: center;
+
+                &User {
+                    @include paragraph-normal-14;
+                    display: flex;
+                    gap: toRem(10);
+                    align-items: center;
+                }
+
+                &Hr {
+                    width: toRem(1);
+                    height: toRem(20);
+                    border: 1px solid $grey-300;
+                }
+
+                &Number {
+                    align-items: center;
+                    display: flex;
+                    gap: toRem(7);
+                }
+            }
+        }
+
+        &Second {
+            @include paragraph-normal-14;
+            display: flex;
+            flex-direction: column;
+            gap: toRem(5);
+            color: $grey-600;
+
+            &Points {
+                display: flex;
+                gap: toRem(7);
+                align-items: center;
+
+                span {
+                    @include paragraph-demibold-20;
+                    color: #000;
+                }
+            }
+        }
+    }
+
+    &Description {
+        display: grid;
+        grid-template-columns: 45% 1fr 1fr 160px;
+        margin: toRem(20) toRem(0);
+        align-items: center;
+
+        &Arrow {
+            @include paragraph-normal-14;
+            display: flex;
+            align-items: center;
+            gap: toRem(10);
+
+            &Icon {
+                transition: transform 0.3s ease;
+            }
+
+            &Rotated {
+                transform: rotate(90deg);
+            }
+        }
+
+        &Points {
+            display: flex;
+            gap: toRem(5);
+            align-items: center;
+
+            &Body {
+                @include display-flex-align;
+                gap: toRem(4);
+                background: $grey-200;
+                border-radius: toRem(8);
+                padding: toRem(8);
+                margin-left: toRem(22);
+            }
+
+            &Percantage {
+                @include paragraph-medium-14;
+
+                span {
+                    color: $green-600;
+                }
+            }
+        }
+
+        &Requested {
+            p {
+                @include paragraph-normal-14;
+
+                span {
+                    @include paragraph-medium-14;
+                }
+            }
+        }
+
+        &Button {
+            span {
+                @include paragraph-normal-14;
+                display: flex;
+                align-items: center;
+                gap: toRem(4);
+            }
+        }
+    }
+
+    &Details {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out;
+
+        &Expanded {
+            max-height: 600px;
+            transition: max-height 0.5s ease-in-out;
+        }
+    }
+}

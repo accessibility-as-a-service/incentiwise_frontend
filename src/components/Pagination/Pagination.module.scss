@@ -1,0 +1,19 @@
+@import '../../styles/base';
+
+.root {
+    @include display-flex-align;
+    justify-content: end;
+    gap: toRem(12);
+    padding: toRem(4);
+
+    &Pages {
+        @include display-flex-align;
+        gap: toRem(12);
+
+        button {
+            padding: toRem(8);
+            max-height: none;
+            min-height: toRem(32);
+        }
+    }
+}

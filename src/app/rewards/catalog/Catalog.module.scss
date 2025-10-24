@@ -1,0 +1,58 @@
+@import '../../../styles/base';
+
+.root {
+    @include display-flex-column;
+    gap: toRem(16);
+
+    &Empty {
+        @include display-flex-center;
+        flex-direction: column;
+        gap: toRem(4);
+        height: toRem(230);
+
+        img {
+            margin-bottom: toRem(12);
+        }
+
+        span {
+            @include paragraph-medium-14;
+            text-align: center;
+
+            &:last-child {
+                color: $grey-500;
+            }
+        }
+    }
+
+    &Section {
+        &Two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: toRem(16);
+        }
+
+        &Three {
+            &Header {
+                @include display-flex-space;
+
+                span {
+                    @include caption-bold;
+                    text-transform: uppercase;
+                    letter-spacing: 1.6px;
+                }
+
+                &Right {
+                    @include display-flex-space;
+                    gap: toRem(8);
+                }
+            }
+
+            &Body {
+                padding-top: toRem(12);
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: toRem(12);
+            }
+        }
+    }
+}

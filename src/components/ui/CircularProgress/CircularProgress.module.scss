@@ -1,0 +1,24 @@
+@import '../../../styles/base';
+
+.root {
+    width: toRem(38);
+    height: toRem(38);
+
+    svg {
+        transform: rotate(-90deg);
+        width: 100%;
+        height: 100%;
+    }
+
+    &Circle {
+        stroke: $blue-200;
+        fill: none;
+    }
+
+    &Indecator {
+        stroke: $blue-500;
+        fill: none;
+        transition: all 300ms ease-in-out;
+        stroke-linecap: round;
+    }
+}
